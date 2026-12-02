@@ -159,6 +159,8 @@ assets/article-page.js         reading view: byline, TOC, progress, scroll-spy
 
 scripts/build-articles.mjs     the build
 scripts/devserver.py           local preview with caching disabled
+scripts/favicons.py            draws every favicon and app icon from the HR mark
+                               (bump ?v= on the icon links after changing them)
 ```
 
 ## Dependencies
