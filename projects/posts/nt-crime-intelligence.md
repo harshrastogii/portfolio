@@ -11,6 +11,7 @@ links:
   - { label: "Open the dashboard", href: "https://harshrastogii-nt-crime-dashboard.hf.space/" }
   - { label: "Code on GitHub", href: "https://github.com/harshrastogii/nt-crime-dashboard" }
 # Facts: nt-crime-dashboard README, "The headline finding" and "The dataset".
+cover: { src: "/assets/projects/nt-crime-intelligence.webp", alt: "The Territory Crime Atlas dashboard, ranking places per 1,000 residents, with Tennant Creek highest", caption: "The live dashboard, December 2026." }
 ---
 
 ## The question

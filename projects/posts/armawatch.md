@@ -11,6 +11,7 @@ links:
   - { label: "Code on GitHub", href: "https://github.com/harshrastogii/ArmaWatch" }
 # Facts: ArmaWatch README. Prepared as a handover for Wage Peace; do not claim
 # it has been adopted on their site.
+cover: { src: "/assets/projects/armawatch.webp", alt: "ArmaWatch: a map of 127 weapons-industry sites across Australia, clustered, with filters and totals", caption: "The live site, December 2026." }
 ---
 
 ## The brief

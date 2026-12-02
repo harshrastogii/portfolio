@@ -136,7 +136,9 @@ if (existsSync(PROJECT_POSTS)) {
   for (const file of readdirSync(PROJECT_POSTS).filter((f) => f.endsWith(".md"))) {
     const slug = basename(file, ".md");
     const { data, content } = matter(readFileSync(join(PROJECT_POSTS, file), "utf8"));
-    for (const k of ["title", "dek", "order", "pill"]) {
+    // code is required: every project list (the homepage, "More work",
+    // "From the work") shows it, and a blank one leaves a gap in the column
+    for (const k of ["title", "dek", "order", "pill", "code"]) {
       if (data[k] === undefined || data[k] === "") throw new Error(`projects/posts/${file}: missing frontmatter "${k}"`);
     }
     projects.push({ slug, data, body: marked.parse(content) });
@@ -231,10 +233,10 @@ console.log(`\nBuilt ${articles.length} article(s) -> assets/articles-data.js`);
    these pages, and the build fails if it links to one that does not exist.
 
    Frontmatter:
-     title, dek, order (required)  name, one-line summary, position in the list
+     title, dek, order, code       name, one-line summary, position in the list, "NT·04"
      pill, live                    status label, and whether it is a live tool
      seo_title                     a descriptive <title>; defaults to title
-     code, context                 "NT·04"; what it was made for (a unit, a competition)
+     context                       what it was made for (a unit, a competition)
      built_with                    list, shown under "Built with"
      links                         list of {label, href}; the first is the main button
      note                          a line shown where the buttons would be
@@ -262,7 +264,7 @@ if (projects.length) {
 
     // what it was made for is listed under the title, so the line above the
     // title carries only the project's code
-    const metaHtml = `<span>${esc(d.code || "Project")}</span>`;
+    const metaHtml = `<span>${esc(d.code)}</span>`;
 
     const links = d.links || [];
     let actions = "";
@@ -281,13 +283,20 @@ if (projects.length) {
     if (d.built_with?.length) facts.push(["Built with", d.built_with.map(esc).join(" &middot; ")]);
     const factsHtml = facts.map(([k, v]) => `        <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n");
 
+    // the visual under the header: a film poster, a screenshot of the live
+    // site, a figure from the paper, or a drawn chart. Only posters with a
+    // 4:3 phone edit (compact) change shape on phones; everything else keeps
+    // 16:9 so a figure is never cropped.
     let cover = "";
     if (d.cover?.src) {
       cover =
-        '    <figure class="project-cover">\n      <picture>\n' +
+        `    <figure class="project-cover${d.cover.compact ? " project-cover--compact" : ""}">\n` +
+        '      <div class="project-cover__frame">\n      <picture>\n' +
         (d.cover.compact ? `        <source media="(max-width: 560px)" srcset="${esc(d.cover.compact)}" />\n` : "") +
-        `        <img src="${esc(d.cover.src)}" alt="${esc(d.cover.alt || "")}" width="2560" height="1440" />\n` +
-        "      </picture>\n    </figure>\n";
+        `        <img src="${esc(d.cover.src)}" alt="${esc(d.cover.alt || "")}" width="2560" height="1440" decoding="async" />\n` +
+        "      </picture>\n      </div>\n" +
+        (d.cover.caption ? `      <figcaption class="project-cover__caption">${esc(d.cover.caption)}</figcaption>\n` : "") +
+        "    </figure>\n";
     }
 
     // the next three projects in list order, wrapping round, so every page

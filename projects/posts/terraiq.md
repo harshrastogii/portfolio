@@ -12,6 +12,7 @@ links:
 # Facts: the TerraIQ collector README; 44 stations from the live site; the
 # fire-score test, fuel-age result and incident-feed decision from Harsh's
 # LinkedIn project write-up (checked 26 Nov 2026).
+cover: { src: "/assets/projects/terraiq.webp", alt: "TerraIQ's Territory Pulse: a live map of Bureau of Meteorology stations across the Northern Territory", caption: "The live site, December 2026." }
 ---
 
 ## The question

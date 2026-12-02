@@ -54,7 +54,7 @@ title: PYRANTIS
 seo_title: "PYRANTIS: classifying and forecasting Northern Territory fire seasons"
 dek: One or two sentences: the finding, shown under the title and in search results.
 order: 2                     # position in the list; "More work" follows this order
-code: NT·04                  # optional, as on the homepage row
+code: NT·04                  # required, as on the homepage row
 pill: Live                   # status label
 live: true                   # green pill
 context: PRT565              # optional: the unit or competition it was made for

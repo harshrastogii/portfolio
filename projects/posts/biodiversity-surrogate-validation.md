@@ -10,6 +10,7 @@ links:
   - { label: "Code and data on GitHub", href: "https://github.com/harshrastogii/biodiversity-surrogate-validation" }
 # Facts: biodiversity-surrogate-validation README, "What the study finds"
 # (final run of 4 October 2026). Manuscript in preparation.
+cover: { src: "/assets/projects/biodiversity-surrogate-validation.webp", alt: "Study area map of the NT Government expert assessment areas and their biodiversity-risk class composition", caption: "Figure 1 from the manuscript." }
 ---
 
 ## The question

@@ -10,6 +10,7 @@ built_with: [Google Earth Engine, Sentinel-1, Sentinel-2, MODIS, Gradient boosti
 note: "Research in progress since November 2026. The map and code aren't public yet."
 # Facts: Harsh's CV (November 2026) and his LinkedIn project write-up (checked
 # 26 Nov 2026). The repository is private, so there is no link.
+cover: { src: "/assets/projects/gambawatch.webp", alt: "How well the GambaWatch map finds gamba grass: AUC 0.86, 0.80 and 0.69 against public weed records, but 0.63 and 0.54 against surveyed absences", caption: "Drawn from the project's results, November 2026." }
 ---
 
 ## The question

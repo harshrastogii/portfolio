@@ -11,6 +11,7 @@ links:
 # rho 0.24, CI 0.05 to 0.43, p = 0.065: the README's key finding. The interval
 # clears zero but the p-value does not clear 0.05, so say "weak", not
 # "significant".
+cover: { src: "/assets/projects/nt-conservation-exposure.webp", alt: "Map of how often each hexagon is a top-10% priority across 30 construction choices: a robust core and a sensitive fringe", caption: "Hotspot persistence across 30 construction variants, from the paper." }
 ---
 
 ## The question

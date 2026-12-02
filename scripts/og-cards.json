@@ -85,8 +85,8 @@
     "dek": "Switching from raw counts to per capita completely reorders which communities are most affected. How you frame the data decides who gets served by it."
   },
   {
-    "file": "project-pyrantis-e59a6ffb.jpg",
-    "kicker": "Selected work",
+    "file": "project-pyrantis-f663552e.jpg",
+    "kicker": "Project · NT·02",
     "title": "PYRANTIS",
     "dek": "Every 5 km of the Territory classified by when it burns, 2000 to 2025, and a forecast for 2026: 51% expected to burn, most of it after July."
   },
@@ -97,8 +97,8 @@
     "dek": "Live Bureau of Meteorology observations run through frozen rainfall models trained on 267,317 station-days. An observation and an estimate are never shown as the same thing."
   },
   {
-    "file": "project-reachnt-dad4538b.jpg",
-    "kicker": "Selected work",
+    "file": "project-reachnt-055c1310.jpg",
+    "kicker": "Project · ML·01",
     "title": "ReachNT",
     "dek": "Remote repairs ranked by need, with neighbouring communities sharing one trip. Across a synthetic year, 9 in 10 urgent remote repairs were fixed within 3 days instead of 62."
   },
@@ -115,8 +115,8 @@
     "dek": "A Territory-wide weather memory built from 44 BOM stations, holding what the public feed drops after 72 hours. It collects and checks itself on a schedule, with no server to run."
   },
   {
-    "file": "project-underlink-37d23378.jpg",
-    "kicker": "Selected work",
+    "file": "project-underlink-e8002df1.jpg",
+    "kicker": "Project · CIV·03",
     "title": "Underlink",
     "dek": "A coverage map shows a signal, not what it depends on. 18 of 23 places on a radio chain rely on at least one relay with no other licensed path."
   },

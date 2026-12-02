@@ -11,6 +11,7 @@ links:
   - { label: "Code on GitHub", href: "https://github.com/harshrastogii/PRT564-Group2-CharityAnalysis" }
 # Facts: PRT564-Group2-CharityAnalysis README. Group project; Harsh's role was
 # Analysis Lead.
+cover: { src: "/assets/projects/charities-analytics.webp", alt: "Bar chart comparing beneficiary groups of Northern Territory charities with the national average", caption: "Beneficiary groups, NT against the national average, from the project." }
 ---
 
 ## The question

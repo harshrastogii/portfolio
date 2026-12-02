@@ -12,6 +12,7 @@ note: "The dashboard is private until the research paper is published, so there 
 # (conflux PR #8, agreed 16 Nov 2026). Keep the evaluation's figures
 # (HadISD stations, false-alarm rates, ROC-AUC) off this page until then.
 # Architecture and detectors: conflux README. Language model: PRs #10, #11.
+cover: { src: "/assets/projects/conflux.webp", alt: "How Conflux runs: BOM and AIMS observations collected by GitHub Actions, checked by five detectors and published to a dashboard", caption: "How the pipeline fits together. The dashboard itself is private until the paper is published." }
 ---
 
 ## The question

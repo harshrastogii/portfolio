@@ -15,6 +15,7 @@ links:
 # list. Not the 92.7% as a result (segment-level, leaked); it appears below
 # only as the leakage lesson. No field-audio claim until verified.
 # Online uploads: commit 6d2967e. Behaviour findings: commit 4ea4b1a.
+cover: { src: "/assets/projects/avian-observatory.webp", alt: "Avian Observatory's home page: the Territory model names the right bird 8 times in 10, against BirdNET's 2 times in 3", caption: "The live site, December 2026." }
 ---
 
 ## The question

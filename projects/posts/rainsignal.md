@@ -11,6 +11,7 @@ links:
   - { label: "Open RainSignal", href: "https://rainsignal.harshlabs.workers.dev/" }
   - { label: "Code on GitHub", href: "https://github.com/harshrastogii/rainsignal-au" }
 # Facts: rainsignal-au README. Credit as PRT565 only (individual project).
+cover: { src: "/assets/projects/rainsignal.webp", alt: "RainSignal's Analytics view: four models compared on how many rainy days they caught and how often their warnings were right", caption: "The live site's Analytics view, December 2026." }
 ---
 
 ## The question

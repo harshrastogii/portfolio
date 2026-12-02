@@ -14,6 +14,7 @@ links:
 # Version 1 counted NT parks only and missed Indigenous Protected Areas; the
 # project withdrew its figures, so this page explains the correction without
 # repeating the withdrawn numbers.
+cover: { src: "/assets/projects/bushmetrics.webp", alt: "BushMetrics' map of Northern Territory bioregions shaded by the share protected, with the headline figures", caption: "The live site, December 2026." }
 ---
 
 ## The question

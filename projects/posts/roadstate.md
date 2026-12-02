@@ -12,6 +12,7 @@ links:
   - { label: "Code on GitHub", href: "https://github.com/harshrastogii/RoadState" }
 # Facts: the live RoadState report and its README. The 78% and 66% figures
 # are the report's own headline numbers (NT Annual Traffic Report 2023).
+cover: { src: "/assets/projects/roadstate.webp", alt: "RoadState's overview: 66% of the Territory's 499 road closures in 2023 began in the wet season", caption: "The live site, December 2026." }
 ---
 
 ## The question

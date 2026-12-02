@@ -12,6 +12,7 @@ links:
   - { label: "Open Gradaroo", href: "https://gradaroo.com.au" }
 # Facts: gradaroo-next README and its November 2026 commits. Keep figures that
 # change daily (job and event counts) off this page.
+cover: { src: "/assets/projects/gradaroo.webp", alt: "Gradaroo's home page: search every live job in Australia and see who hires from your university", caption: "The live site, December 2026." }
 ---
 
 ## The problem
