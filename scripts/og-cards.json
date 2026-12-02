@@ -1,0 +1,129 @@
+[
+  {
+    "file": "about-dd05fa39.jpg",
+    "kicker": "About",
+    "title": "Harsh Rastogi",
+    "dek": "Data scientist in Darwin: satellite Earth observation, spatial machine learning and ecological monitoring on Northern Territory data.",
+    "portrait": "/assets/harsh-rastogi-portrait.webp"
+  },
+  {
+    "file": "article-ai-wont-build-your-startup-e8114663.jpg",
+    "kicker": "Writing · 23 June 2026",
+    "title": "AI Will Not Build Your Startup For You",
+    "dek": "One of the biggest misconceptions today is that having access to AI means you can build anything. After spending months building with AI every day, I have learned that reality is far more complicated."
+  },
+  {
+    "file": "article-one-person-startup-76c5d84a.jpg",
+    "kicker": "Writing · 24 January 2026",
+    "title": "The Rise of the One-Person Startup in the Age of AI",
+    "dek": "AI is lowering the barriers to building a business — letting a single founder do the work that once required an entire team, and changing what one person is capable of achieving."
+  },
+  {
+    "file": "article-using-ai-wrong-2651f4d8.jpg",
+    "kicker": "Writing · 17 January 2026",
+    "title": "We Are Using AI Wrong — Not Because of the Tools, but Because of Us",
+    "dek": "Each AI has a personality, and the real skill is knowing which to use, when, and why — the future of AI is about better users, not just better models."
+  },
+  {
+    "file": "project-armawatch-98979945.jpg",
+    "kicker": "Project · CIV·14",
+    "title": "ArmaWatch",
+    "dek": "A mobile-friendly rebuild of Wage Peace's Australian weapons-industry map: 127 sites, clustered mapping, filters, live summaries and CSV export for research and journalism."
+  },
+  {
+    "file": "project-avian-observatory-610153fe.jpg",
+    "kicker": "Project · NT·07",
+    "title": "Avian Observatory",
+    "dek": "Pointed at Territory audio, BirdNET confidently answers Bicknell's Thrush, a bird of the north-eastern US. A model for 449 local species is right 80.6% of the time on 537 recordings from 2026, against 65.7% for BirdNET."
+  },
+  {
+    "file": "project-biodiversity-surrogate-validation-039b740f.jpg",
+    "kicker": "Project · RE·12",
+    "title": "Biodiversity Surrogate Validation",
+    "dek": "A pre-registered, multi-catchment test of open spatial surrogates against expert assessment. Vegetation-type rarity won, but only modestly: these are screens, not substitutes."
+  },
+  {
+    "file": "project-bushmetrics-3e4ff3af.jpg",
+    "kicker": "Project · NT·08",
+    "title": "BushMetrics",
+    "dek": "24.6% of the Territory is protected, and Traditional Owners manage or co-manage 92.6% of it. 8 of 25 bioregions meet the 30% target; the gaps run through the pastoral middle."
+  },
+  {
+    "file": "project-charities-analytics-d8a98a01.jpg",
+    "kicker": "Project · DA·16",
+    "title": "Australian Charities Analytics",
+    "dek": "Descriptive, predictive and diagnostic analysis of the ACNC Charity Register, from research-question design through to a finished visualisation pipeline."
+  },
+  {
+    "file": "project-conflux-1c024577.jpg",
+    "kicker": "Project · NT·06",
+    "title": "Conflux",
+    "dek": "Weather and sea, checked together every three hours: BOM stations across the Territory and AIMS sensors off Darwin, with five detectors and a language model that reads each alarm."
+  },
+  {
+    "file": "project-gambawatch-fa2bf256.jpg",
+    "kicker": "Project · NT·04",
+    "title": "GambaWatch NT",
+    "dek": "A 20 m map of where gamba grass is likely across Darwin–Litchfield, from free Sentinel-1 and Sentinel-2 imagery. Tested against the NT Government's aerial weed surveys, it turned out to map gamba country, not the grass itself."
+  },
+  {
+    "file": "project-gradaroo-893a3a12.jpg",
+    "kicker": "Project · ML·15",
+    "title": "Gradaroo",
+    "dek": "An AI career platform for Australian students and graduates: live jobs from job boards and employers' own careers pages, who hires from each of 40 universities, resume and cover-letter tools, local events, and Roo, a voice assistant."
+  },
+  {
+    "file": "project-nt-conservation-exposure-b062b47c.jpg",
+    "kicker": "Project · RE·13",
+    "title": "NT Conservation Exposure",
+    "dek": "A transparent, open-data conservation exposure index for the whole Territory, tested against expert biodiversity assessment of the Roper River. Agreement was weak, and it came from land convertibility, not biodiversity."
+  },
+  {
+    "file": "project-nt-crime-intelligence-b399b951.jpg",
+    "kicker": "Project · NT·11",
+    "title": "NT Crime Intelligence",
+    "dek": "Switching from raw counts to per capita completely reorders which communities are most affected. How you frame the data decides who gets served by it."
+  },
+  {
+    "file": "project-pyrantis-e59a6ffb.jpg",
+    "kicker": "Selected work",
+    "title": "PYRANTIS",
+    "dek": "Every 5 km of the Territory classified by when it burns, 2000 to 2025, and a forecast for 2026: 51% expected to burn, most of it after July."
+  },
+  {
+    "file": "project-rainsignal-0bdf25f2.jpg",
+    "kicker": "Project · ML·09",
+    "title": "RainSignal AU",
+    "dek": "Live Bureau of Meteorology observations run through frozen rainfall models trained on 267,317 station-days. An observation and an estimate are never shown as the same thing."
+  },
+  {
+    "file": "project-reachnt-dad4538b.jpg",
+    "kicker": "Selected work",
+    "title": "ReachNT",
+    "dek": "Remote repairs ranked by need, with neighbouring communities sharing one trip. Across a synthetic year, 9 in 10 urgent remote repairs were fixed within 3 days instead of 62."
+  },
+  {
+    "file": "project-roadstate-d7aed499.jpg",
+    "kicker": "Project · NT·10",
+    "title": "RoadState",
+    "dek": "The Territory's real road problem is seasonal access, not congestion: 78% of traffic sits in Darwin, and 66% of the year's closures begin in the wet."
+  },
+  {
+    "file": "project-terraiq-337db014.jpg",
+    "kicker": "Project · NT·05",
+    "title": "TerraIQ",
+    "dek": "A Territory-wide weather memory built from 44 BOM stations, holding what the public feed drops after 72 hours. It collects and checks itself on a schedule, with no server to run."
+  },
+  {
+    "file": "project-underlink-37d23378.jpg",
+    "kicker": "Selected work",
+    "title": "Underlink",
+    "dek": "A coverage map shows a signal, not what it depends on. 18 of 23 places on a radio chain rely on at least one relay with no other licensed path."
+  },
+  {
+    "file": "writing-8f18a985.jpg",
+    "kicker": "Writing",
+    "title": "Writing on data, the Territory and machine learning",
+    "dek": "Essays by Harsh Rastogi, a data scientist in Darwin."
+  }
+]

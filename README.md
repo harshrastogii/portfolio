@@ -118,6 +118,25 @@ the footer's last link uses `link-href` and `link-label`. `current` marks the
 nav links that point at the current page. Each page keeps its own footer call
 to action above the shared part.
 
+## Link previews
+
+Every project, article, the About page and the writing library has its own
+1200x630 card in `assets/og/`, which LinkedIn, X, Slack and WhatsApp show when
+the page is shared. The homepage keeps `assets/og-card.jpg`.
+
+After adding or editing a project or article:
+
+```bash
+npm run build                 # works out what each card should say
+python3 scripts/og-cards.py   # draws any missing cards, removes unused ones
+npm run build                 # points the pages at the new cards
+```
+
+then commit `assets/og/` with the page. A card's filename includes a hash of
+its text, so a page whose card hasn't been drawn yet falls back to the generic
+card instead of showing old text. The script needs Pillow and the site's fonts
+in `scripts/fonts/` (kept out of git; it prints where to download them).
+
 ## Layout
 
 ```

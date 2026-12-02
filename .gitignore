@@ -6,3 +6,7 @@ node_modules/
 
 # local render captures from scripts/devserver.py
 .captures/
+
+# Fonts for scripts/og-cards.py (SIL Open Font License). Local tools only:
+# not redistributed in this public repo. See scripts/og-cards.py for where to get them.
+scripts/fonts/

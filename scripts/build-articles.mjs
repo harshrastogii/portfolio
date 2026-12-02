@@ -22,6 +22,31 @@ const TEMPLATE = join(ROOT, "articles", "_article.template.html");
 const DATA_OUT = join(ROOT, "assets", "articles-data.js");
 const SITE = "https://harshrastogi.au"; // <- change if your domain differs
 
+/* ---------------------------------------------------------------------------
+   Link-preview cards.
+
+   Every project, article and the About page has its own 1200x630 card, named
+   in its og:image tag, so a shared link shows that page's title and finding
+   rather than the generic site card. The build only decides what each card
+   says: it writes the list to scripts/og-cards.json, and
+   scripts/og-cards.py draws them (Pillow and the site's fonts are local
+   tools, so Vercel's build needs neither). A card's filename carries a hash
+   of its text; until the matching card has been drawn, the page falls back
+   to the generic card, so a shared link never shows out-of-date text.
+--------------------------------------------------------------------------- */
+const OG_DIR = join(ROOT, "assets", "og");
+const OG_DESIGN = "v2";              // change when the card design changes, to redraw every card
+const ogCards = [];
+function ogCard(name, card) {
+  const hash = createHash("sha1").update(JSON.stringify([OG_DESIGN, card])).digest("hex").slice(0, 8);
+  const file = `${name}-${hash}.jpg`;
+  ogCards.push({ file, ...card });
+  return existsSync(join(OG_DIR, file))
+    ? { url: `${SITE}/assets/og/${file}`, w: "1200", h: "630" }
+    : { url: `${SITE}/assets/og-card.jpg`, w: "1200", h: "627" };
+}
+const longDate = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
 // reading time: ~220 wpm from the rendered text
 function readingMins(html) {
   const words = html.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length;
@@ -166,10 +191,15 @@ for (const file of files) {
   });
   const related = (picks.length ? picks : projects.slice(0, 3)).map(projectRow).join("\n\n");
 
+  const og = ogCard(`article-${slug}`, { kicker: `Writing · ${longDate(toISODate(data.date))}`, title: data.title, dek: data.dek });
+
   // fill the template
   const canonical = `${SITE}/articles/${slug}`;
   let page = tpl
     .replace("{{PROJECTS}}", () => related)
+    .replaceAll("{{OG_IMAGE}}", og.url)
+    .replaceAll("{{OG_W}}", og.w)
+    .replaceAll("{{OG_H}}", og.h)
     .replaceAll("{{SLUG}}", esc(slug))
     .replaceAll("{{TITLE}}", esc(data.title))
     .replaceAll("{{DEK}}", esc(data.dek))
@@ -264,6 +294,8 @@ if (projects.length) {
     // leads on to more work and every project is linked from three others
     const more = [1, 2, 3].map((k) => projects[(i + k) % projects.length]).map(projectRow).join("\n\n");
 
+    const og = ogCard(`project-${p.slug}`, { kicker: d.code ? `Project · ${d.code}` : "Selected work", title: d.title, dek: d.dek });
+
     const jsonld = {
       "@context": "https://schema.org",
       "@type": "CreativeWork",
@@ -283,8 +315,9 @@ if (projects.length) {
       SEO_TITLE: esc(d.seo_title || d.title),
       DEK: esc(d.dek),
       CANONICAL: canonical,
-      // the posters are WebP, which LinkedIn's link previews do not show
-      OG_IMAGE: `${SITE}/assets/og-card.jpg`,
+      OG_IMAGE: og.url,
+      OG_W: og.w,
+      OG_H: og.h,
       JSONLD: JSON.stringify(jsonld, null, 2).replace(/</g, "\\u003c"),
       META: metaHtml,
       ACTIONS: actions,
@@ -309,6 +342,27 @@ if (projects.length) {
     if (!home.includes(`id="${slug}"`)) throw new Error(`projects/${slug}: its back link goes to /#${slug}, but index.html has no element with id="${slug}"`);
   }
 }
+
+// cards for the hand-written pages that have their own: About and the library
+for (const [file, name, card, alt] of [
+  [join(ROOT, "about.html"), "about", { kicker: "About", title: "Harsh Rastogi", dek: "Data scientist in Darwin: satellite Earth observation, spatial machine learning and ecological monitoring on Northern Territory data.", portrait: "/assets/harsh-rastogi-portrait.webp" }, "About Harsh Rastogi"],
+  [join(ROOT, "articles", "index.html"), "writing", { kicker: "Writing", title: "Writing on data, the Territory and machine learning", dek: "Essays by Harsh Rastogi, a data scientist in Darwin." }, "Writing by Harsh Rastogi"],
+]) {
+  if (!existsSync(file)) continue;
+  const og = ogCard(name, card);
+  const before = readFileSync(file, "utf8");
+  const after = before
+    .replace(/<meta property="og:image" content="[^"]*" \/>/, () => `<meta property="og:image" content="${og.url}" />`)
+    .replace(/<meta property="og:image:width" content="\d+" \/>/, `<meta property="og:image:width" content="${og.w}" />`)
+    .replace(/<meta property="og:image:height" content="\d+" \/>/, `<meta property="og:image:height" content="${og.h}" />`)
+    .replace(/<meta property="og:image:alt" content="[^"]*" \/>/, () => `<meta property="og:image:alt" content="${esc(alt)}" />`);
+  if (after !== before) writeFileSync(file, after);
+}
+
+ogCards.sort((a, b) => a.file.localeCompare(b.file));
+writeFileSync(join(__dirname, "og-cards.json"), JSON.stringify(ogCards, null, 2) + "\n");
+const undrawn = ogCards.filter((c) => !existsSync(join(OG_DIR, c.file))).length;
+console.log(`Link-preview cards: ${ogCards.length} in use` + (undrawn ? `, ${undrawn} to draw: run python3 scripts/og-cards.py, then build again` : ""));
 
 // sitemap
 // lastmod is only written where the build knows it is true. The library and
