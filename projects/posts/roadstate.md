@@ -9,7 +9,7 @@ pill: Live
 live: true
 built_with: [Next.js, Visx, Python, NT Annual Traffic Report]
 links:
-  - { label: "Open RoadState", href: "https://roadstate.harshrastogii.com" }
+  - { label: "Open RoadState", href: "https://roadstate.vercel.app" }
   - { label: "Code on GitHub", href: "https://github.com/harshrastogii/RoadState" }
 # Facts: the live RoadState report and its README. The 78% and 66% figures
 # are the report's own headline numbers (NT Annual Traffic Report 2023).
