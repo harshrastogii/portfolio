@@ -243,7 +243,7 @@ console.log(`\nBuilt ${articles.length} article(s) -> assets/articles-data.js`);
      built_with                    list, shown under "Built with"
      links                         list of {label, href}; the first is the main button
      note                          a line shown where the buttons would be
-     cover                         {src, compact, alt, caption}: the picture under the header
+     cover                         {src, compact, alt} for the featured films' posters
      topics                        list: ml, spatial, ecology, weather, civic (the homepage filters)
 
    Where a figure needs its source kept beside it, put a YAML comment in the

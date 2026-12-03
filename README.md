@@ -44,7 +44,7 @@ update on their own. The URL is `/articles/my-slug` — `cleanUrls` in
 
 Every project has a page at `/projects/<slug>`, written in
 `projects/posts/<slug>.md` and rendered through
-`projects/_project.template.html`. The homepage rows and featured cards link to
+`projects/_project.template.html`. The homepage rows and featured films link to
 these pages, and the build fails if the homepage links to one that doesn't
 exist.
 

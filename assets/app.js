@@ -513,6 +513,116 @@
   }
 
   /* ==========================================================================
+     12. CARD VIDEO — a preview that costs nothing until it is nearly seen
+
+     The markup holds the sources behind preload="none" and a poster cut from
+     the clip's own first frame, so the tile is complete and the page is not
+     several megabytes heavier before anyone has scrolled to it. Playback is
+     tied to visibility in both directions: a card that has gone by stops
+     decoding rather than running on under the fold.
+  ========================================================================== */
+  function initCardVideos() {
+    var vids = [].slice.call(document.querySelectorAll("[data-card-video]"));
+    if (!vids.length) return;
+
+    /* Each card carries two cuts of its recording. The 16:9 one fills the
+       card on every screen down to the phone breakpoint, where the card turns
+       4:3; there it gets a separate 4:3 recording rather than a crop, so the
+       picture is composed for the shape it is shown in. Inside the 16:9 cut,
+       a card a screen can resolve at 1280 pixels gets the 1280 file: a phone
+       or a narrow window spends a fraction of the bytes for the same picture.
+
+       Choosing is free before playback: preload="none" means resource
+       selection has run but nothing has been fetched, so load() re-points the
+       element without discarding a download.
+
+       The shape comes from the same media query that makes the card 4:3, not
+       from measuring it: Safari can run this before the stylesheet applies,
+       when the video still sits at its intrinsic 2560x1440 and every card
+       measures 16:9. The width is capped at the viewport for the same reason,
+       and the choice is made again just before the first play, by which point
+       layout is final. */
+    var phone = window.matchMedia("(max-width: 560px)");
+    function variant(v) {
+      if (phone.matches && v.getAttribute("data-src-compact")) return "compact";
+      var dpr = window.devicePixelRatio || 1;
+      var w = Math.min(v.getBoundingClientRect().width || window.innerWidth, window.innerWidth);
+      return w * dpr > 1400 ? "wide" : "narrow";
+    }
+
+    function apply(v, which) {
+      if (v._variant === which) return false;
+      var webm = v.querySelector('source[type*="webm"]');
+      var mp4 = v.querySelector('source[type*="mp4"]');
+      if (!v._wide) v._wide = { webm: webm && webm.getAttribute("src"), mp4: mp4 && mp4.getAttribute("src"), poster: v.getAttribute("poster") };
+      var w = v._wide;
+      var pick = which === "compact"
+        ? { webm: v.getAttribute("data-src-compact"), mp4: v.getAttribute("data-src-compact-mp4") || w.mp4, poster: v.getAttribute("data-poster-compact") || w.poster }
+        : { webm: which === "narrow" ? (v.getAttribute("data-src-narrow") || w.webm) : w.webm, mp4: w.mp4, poster: w.poster };
+      var first = !v._variant;
+      v._variant = which;
+      // the first choice for a full-width 16:9 card is what the markup holds
+      if (first && which === "wide") return false;
+      if (pick.poster) v.setAttribute("poster", pick.poster);
+      if (webm && pick.webm) webm.src = pick.webm;
+      if (mp4 && pick.mp4) mp4.src = pick.mp4;
+      return true;
+    }
+
+    // the poster is a real frame, so holding it is a complete picture rather
+    // than a gap, which is exactly what reduced motion should get. It still
+    // needs the frame composed for the card's shape.
+    if (reduced) {
+      vids.forEach(function (v) { if (apply(v, variant(v))) v.load(); });
+      return;
+    }
+
+    function start(v) {
+      // nothing has been fetched yet, so a late correction costs nothing
+      if (!v._started) { v._started = true; if (apply(v, variant(v))) v.load(); }
+      if (v.getAttribute("preload") === "none") v.preload = "auto";
+      // play() also triggers the fetch; calling load() first would abort it
+      var p = v.play();
+      // autoplay can still be refused (a data saver, a per-site setting).
+      // Nothing to recover: the poster is already the right picture.
+      if (p && p.catch) p.catch(function () {});
+    }
+
+    vids.forEach(function (v) { if (apply(v, variant(v))) v.load(); });
+
+    /* A rotated phone or a resized window can carry a card across the
+       breakpoint after it has started. Re-pick only when the shape changes;
+       a size change inside one shape is not worth a second download. */
+    function reshape() {
+      vids.forEach(function (v) {
+        var next = variant(v);
+        var shape = function (x) { return x === "compact" ? "compact" : "wide"; };
+        if (shape(next) === shape(v._variant)) return;
+        var playing = !v.paused;
+        if (apply(v, next)) { v.load(); if (playing) start(v); }
+      });
+    }
+    if (phone.addEventListener) phone.addEventListener("change", reshape);
+    else if (phone.addListener) phone.addListener(reshape);
+
+    if (!("IntersectionObserver" in window)) {
+      vids.forEach(start);
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (entry.isIntersecting) start(v);
+        else if (!v.paused) v.pause();
+      });
+    }, { rootMargin: "300px 0px", threshold: 0.2 });
+
+    vids.forEach(function (v) { io.observe(v); });
+  }
+
+
+  /* ==========================================================================
      13. EMAIL — a mailto link that never does nothing
 
      A mailto: link only asks the operating system for its mail app. Anyone
@@ -578,7 +688,7 @@
 
 
   /* ==========================================================================
-     14. PROJECT FILTERS — narrow the featured projects and the index by topic
+     14. PROJECT FILTERS — narrow the featured films and the index by topic
 
      The buttons and every card's data-topics are written by the build. The
      choice is kept in the address (?topic=ml), so a filtered list can be
@@ -658,6 +768,7 @@
     initGrain();
     initIntro();
     initCurtain();
+    initCardVideos();
     initEmail();
     initWorkFilters();
     // reveals run last so any markup the other modules injected is observed
