@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Harsh Rastogi · Writing</title>
+    <link>https://harshrastogi.au/articles</link>
+    <atom:link href="https://harshrastogi.au/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Essays by Harsh Rastogi, a data scientist in Darwin, on data, the Territory and machine learning.</description>
+    <language>en-au</language>
+    <lastBuildDate>Mon, 22 Jun 2026 14:30:00 GMT</lastBuildDate>
+    <image><url>https://harshrastogi.au/android-chrome-192.png</url><title>Harsh Rastogi · Writing</title><link>https://harshrastogi.au/articles</link></image>
+    <item>
+      <title>AI Will Not Build Your Startup For You</title>
+      <link>https://harshrastogi.au/articles/ai-wont-build-your-startup</link>
+      <guid isPermaLink="true">https://harshrastogi.au/articles/ai-wont-build-your-startup</guid>
+      <pubDate>Mon, 22 Jun 2026 14:30:00 GMT</pubDate>
+      <dc:creator>Harsh Rastogi</dc:creator>
+      <category>AI</category>
+      <category>Startups</category>
+      <category>Opinion</category>
+      <description>One of the biggest misconceptions today is that having access to AI means you can build anything. After spending months building with AI every day, I have learned that reality is far more complicated.</description>
+      <content:encoded><![CDATA[<p>Over the past few months, I have spent countless hours building products with AI.</p>
+<p>Like many founders, I use AI for almost everything. Coding, brainstorming, writing, research, debugging, planning, problem-solving, and even challenging my own assumptions.</p>
+<p>There is no doubt that AI has made me significantly more productive.</p>
+<p>But recently, after spending an entire day working alongside AI, I realised something that I don&#39;t see enough people talking about.</p>
+<p>AI will not build your startup for you.</p>
+<h2>The Biggest Misconception</h2>
+<p>Every day I see people online claiming that AI has changed everything.</p>
+<p>People say that if you have Claude, ChatGPT, Cursor, or any other AI tool, you can build anything.</p>
+<p>That sounds great in theory.</p>
+<p>The reality is very different.</p>
+<p>AI can write code.</p>
+<p>AI can explain concepts.</p>
+<p>AI can help you brainstorm.</p>
+<p>AI can help you move faster.</p>
+<p>But AI does not replace creativity, judgment, taste, or vision.</p>
+<p>In fact, sometimes it actively works against them.</p>
+<h2>AI Loves Safe Decisions</h2>
+<p>One thing I have noticed repeatedly is that AI naturally pushes you towards safer decisions.</p>
+<p>Whenever I wanted to try something experimental, different, or unconventional, the response was often the same.</p>
+<p>Be careful.</p>
+<p>That might create risk.</p>
+<p>That could cause issues.</p>
+<p>Maybe we should avoid that.</p>
+<p>Maybe we should keep things simple.</p>
+<p>Maybe we should focus on stability.</p>
+<p>None of these suggestions were wrong.</p>
+<p>The problem is that startups are not built entirely through safe decisions.</p>
+<p>If every founder only followed the safest possible path, innovation would barely exist.</p>
+<p>Experimentation is part of the process.</p>
+<p>Trying things that might fail is part of the process.</p>
+<p>Building something unique is part of the process.</p>
+<p>AI understands optimisation.</p>
+<p>It does not always understand experimentation.</p>
+<h2>Sometimes AI Creates The Barrier</h2>
+<p>The surprising thing is that sometimes AI becomes the thing slowing you down.</p>
+<p>You ask it to help implement an idea.</p>
+<p>Instead of helping you test the idea, it starts explaining why the idea might not work.</p>
+<p>You ask it to build something.</p>
+<p>It starts creating additional steps, additional checks, additional discussions, and additional caution.</p>
+<p>Again, those things have value.</p>
+<p>But after a certain point, they become barriers rather than safeguards.</p>
+<p>As founders, we already know there are risks.</p>
+<p>We already know things can break.</p>
+<p>Sometimes we simply want to test an idea and see what happens.</p>
+<p>That willingness to experiment is often where the best ideas come from.</p>
+<h2>AI Is Not The Source Of Creativity</h2>
+<p>This is probably the biggest lesson I have learned.</p>
+<p>AI is incredibly powerful.</p>
+<p>But AI is not the source of creativity.</p>
+<p>The founder is.</p>
+<p>The founder decides what problem is worth solving.</p>
+<p>The founder decides what is worth building.</p>
+<p>The founder decides what is worth experimenting with.</p>
+<p>AI can help execute those ideas.</p>
+<p>AI can improve them.</p>
+<p>AI can challenge them.</p>
+<p>AI can even point out flaws.</p>
+<p>But it cannot replace the creative spark that started the idea in the first place.</p>
+<h2>The Real Skill</h2>
+<p>I no longer think the biggest advantage is having access to AI.</p>
+<p>Millions of people have access to the same models.</p>
+<p>The real advantage is knowing how to work with them.</p>
+<p>Knowing when to listen.</p>
+<p>Knowing when to challenge.</p>
+<p>Knowing when to push back.</p>
+<p>Knowing when the AI is right.</p>
+<p>And knowing when the AI is simply being too cautious.</p>
+<p>The people who will get the most value from AI are not the people who blindly follow every recommendation.</p>
+<p>They are the people who treat AI like a highly capable assistant rather than an all-knowing decision maker.</p>
+<h2>Final Thoughts</h2>
+<p>AI has completely changed the way I build.</p>
+<p>I would not want to build without it.</p>
+<p>It has helped me learn faster, move faster, and accomplish things that would have taken significantly longer in the past.</p>
+<p>But one thing has become very clear.</p>
+<p>Having AI does not mean you can build anything.</p>
+<p>Having AI does not automatically make you a founder.</p>
+<p>Having AI does not replace creativity.</p>
+<p>The technology is powerful.</p>
+<p>The judgment still has to come from you.</p>
+<p>And sometimes, the best thing you can do is tell the AI to stop talking and help you build.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>The Rise of the One-Person Startup in the Age of AI</title>
+      <link>https://harshrastogi.au/articles/one-person-startup</link>
+      <guid isPermaLink="true">https://harshrastogi.au/articles/one-person-startup</guid>
+      <pubDate>Fri, 23 Jan 2026 14:30:00 GMT</pubDate>
+      <dc:creator>Harsh Rastogi</dc:creator>
+      <category>AI</category>
+      <category>Opinion</category>
+      <description>AI is lowering the barriers to building a business — letting a single founder do the work that once required an entire team, and changing what one person is capable of achieving.</description>
+      <content:encoded><![CDATA[<p>Over the past few months, I have noticed a growing trend: startups being run by a single founder. At first, this sounds unrealistic. Running a business involves product development, customer support, finances, sales, marketing, communication, operations, and countless other responsibilities. Traditionally, these functions would require multiple employees or contractors. Today, however, AI is changing that equation.</p>
+<p>Whenever the discussion around AI comes up, one of the first concerns raised is that it is taking jobs away from people. In some cases, that concern is valid. Certain tasks that once required human effort can now be automated. However, there is another side to the story that deserves equal attention. AI has created opportunities for people who previously lacked the financial resources needed to start and grow a business.</p>
+<p>Consider a founder with a strong idea but limited capital. They may not be able to afford an accountant, a customer support team, a salesperson, a graphic designer, an SEO specialist, or even a software developer. A few years ago, these limitations could have prevented the business from getting off the ground. Today, AI tools can help bridge many of these gaps. Founders can use AI to draft emails, create marketing content, design websites, write code, analyse data, automate workflows, assist with customer support, and handle many day-to-day business operations.</p>
+<h2>Working beyond your expertise</h2>
+<p>What I find particularly interesting is that AI allows people to work beyond their original area of expertise. A finance professional can build a software product. A customer support specialist can create marketing campaigns. A salesperson can develop a website. While expertise still matters, AI significantly reduces the barriers that once separated different disciplines. It enables individuals to create and execute ideas that would previously have required a larger team.</p>
+<p>Another area where AI has transformed the startup landscape is brainstorming and decision-making. Ideas that might once have required discussions among ten or twenty people can now be explored in a structured and immediate way. Founders can challenge assumptions, ask for counterarguments, evaluate risks, test different strategies, and refine ideas continuously. AI provides instant feedback and allows for rapid iteration, making it a valuable thinking partner throughout the decision-making process.</p>
+<h2>AI is not perfect</h2>
+<p>Of course, AI is not perfect. It can make mistakes, provide inaccurate information, miss important context, and sometimes generate responses that sound convincing but are incorrect. Human judgment remains essential. Founders are still responsible for the final decisions they make, the quality of their products, and the trust they build with customers. AI can assist with execution and analysis, but accountability remains a human responsibility.</p>
+<p>One important consideration for founders is the cost associated with AI and digital infrastructure. AI subscriptions, cloud services, automation platforms, and software licences all come with ongoing expenses. Founders need to understand these costs and compare them against the cost of hiring additional manpower. However, even companies with employees continue to invest heavily in technology. Computers, software subscriptions, cloud infrastructure, communication tools, and operational systems are already part of modern business operations. AI is increasingly becoming another layer of that technology stack rather than a complete replacement for people.</p>
+<p>What makes AI particularly powerful is its ability to support multiple activities simultaneously. A single person can only focus on a limited number of tasks at any given moment. AI agents, however, can assist with research, content creation, coding, customer communication, data analysis, and administrative tasks concurrently. This ability to parallelise work enables founders and small teams to move faster and operate more efficiently than would have been possible in the past.</p>
+<h2>The future belongs to capable individuals</h2>
+<p>For this reason, I do not believe the conversation should focus solely on whether AI is taking jobs or creating jobs. A more important question is whether AI is increasing the capability of individuals. From my perspective, the answer is yes. We are entering a period where a single determined founder, equipped with domain knowledge, creativity, and the right AI tools, can build products and businesses that once required significant capital and large teams.</p>
+<p>The barriers to building have never been lower. The barriers to experimenting have never been lower. And the barriers to turning an idea into reality have never been lower.</p>
+<p>The future may not belong exclusively to organisations with the largest workforces. It may also belong to individuals who understand how to combine human creativity, judgment, and vision with the capabilities of artificial intelligence. AI is not simply changing how businesses operate; it is changing what a single person is capable of achieving.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>We Are Using AI Wrong — Not Because of the Tools, but Because of Us</title>
+      <link>https://harshrastogi.au/articles/using-ai-wrong</link>
+      <guid isPermaLink="true">https://harshrastogi.au/articles/using-ai-wrong</guid>
+      <pubDate>Fri, 16 Jan 2026 14:30:00 GMT</pubDate>
+      <dc:creator>Harsh Rastogi</dc:creator>
+      <category>AI</category>
+      <category>Opinion</category>
+      <description>Each AI has a personality, and the real skill is knowing which to use, when, and why — the future of AI is about better users, not just better models.</description>
+      <content:encoded><![CDATA[<p>Lately, I&#39;ve been noticing something that keeps bothering me. People pick one AI tool and expect it to do everything. Writing, research, coding, images, opinions, even judgement. And when it doesn&#39;t perform perfectly in all of those areas, the conclusion is simple: the AI is bad.</p>
+<p>But the more I study AI and the more I use these tools in my everyday life, the more I realise that this expectation itself is flawed. Not all AI is meant to do everything. In fact, none of it is.</p>
+<p>Each AI has a personality, whether we admit it or not. Some are cautious, some are blunt, some are creative, some are analytical. And once you start seeing them this way, the entire conversation around &quot;best AI&quot; changes.</p>
+<h2>The tools each have a personality</h2>
+<p><strong>ChatGPT</strong>, for example, is exceptional at writing. The way it structures thoughts, drafts emails, or turns rough ideas into something readable is genuinely impressive. Yes, it sometimes gives outdated information, and that&#39;s a valid criticism. But when it comes to expressing ideas clearly and logically, it still stands out. Whenever I need to write something that actually sounds coherent, this is where I go.</p>
+<p><strong>Gemini</strong> feels different. When I need something current, something that depends on real-time information, I instinctively open Gemini. It feels like Google, but with reasoning layered on top. What really surprised me, though, was its image editing capability. I once uploaded a family selfie and casually asked what it would look like if someone else had taken the photo. The result didn&#39;t feel generated. It felt real. For a moment, I genuinely wondered how it guessed what should exist in the background. That was the moment I realised how close we are getting to realism, and how quietly powerful these tools already are.</p>
+<p><strong>Claude</strong>, on the other hand, feels calm. Its writing is natural, almost human, but where it truly shines is coding. From helping me while installing Fedora to explaining complex logic, generating ERDs, or building HTML pages, it behaves like a patient senior developer who doesn&#39;t judge you for asking basic questions. Used ethically in education, its potential is honestly insane.</p>
+<p>Then there&#39;s <strong>Grok</strong>. And Grok is complicated.</p>
+<p>Grok is blunt. It doesn&#39;t care much about filtering thoughts. In some situations, that honesty is refreshing. It answers the way people think, not the way companies want them to think. But that same bluntness is also why it&#39;s constantly in controversy, especially around image generation and inappropriate content.</p>
+<h2>The real problem isn&#39;t the tools</h2>
+<p>This is where I feel we miss the real problem.</p>
+<p>Every time something goes wrong, the first reaction is restriction. Ban this. Limit that. Cripple the model. But very few people talk about educating users. Yes, safeguards are necessary. Yes, extreme misuse must be prevented. But constantly limiting AI also takes power away from people who genuinely understand how to use these tools responsibly.</p>
+<p>Ethics cannot live only inside algorithms. They have to exist in us as well.</p>
+<p>What worries me more than what AI can do is how casually we use it. We treat powerful systems like toys, and then act surprised when things go wrong. And with video generation improving rapidly, this conversation is only going to get more serious. The same realism we now admire in images will soon exist in motion, in voice, in moments that feel real enough to fool anyone.</p>
+<h2>The future is better users</h2>
+<p>The future of AI isn&#39;t just about better models. It&#39;s about better users.</p>
+<p>Not every AI needs to do everything. The real skill lies in knowing which tool to use, when to use it, and why. And maybe instead of constantly asking AI to behave better, we should start by learning how to do that ourselves.</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

@@ -4,6 +4,7 @@ seo_title: "ReachNT: repair triage for remote Northern Territory public housing"
 dek: "Remote repairs ranked by need, with neighbouring communities sharing one trip. Across a synthetic year, 9 in 10 urgent remote repairs were fixed within 3 days instead of 62."
 order: 1
 code: ML·01
+topics: [ml, spatial, civic]
 pill: Live
 live: true
 context: "CDU IT Code Fair 2026 · Team of two"

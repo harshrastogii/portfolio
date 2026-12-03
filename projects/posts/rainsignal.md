@@ -4,6 +4,7 @@ seo_title: "RainSignal AU: live rainfall observations and machine-learning predi
 dek: "Live Bureau of Meteorology observations run through frozen rainfall models trained on 267,317 station-days. An observation and an estimate are never shown as the same thing."
 order: 9
 code: ML·09
+topics: [ml, weather]
 pill: PRT565
 context: PRT565
 built_with: [Python, Frozen ML models, BOM observations, Cloudflare Workers]

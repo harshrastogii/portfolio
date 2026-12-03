@@ -94,6 +94,7 @@ const PARTIAL_PAGES = [
   join(ROOT, "index.html"),
   join(ROOT, "about.html"),
   join(ROOT, "404.html"),
+  join(ROOT, "subscribe.html"),
   join(ROOT, "articles", "index.html"),
   TEMPLATE,
   PROJECT_TEMPLATE,
@@ -161,6 +162,7 @@ const tpl = readFileSync(TEMPLATE, "utf8");
 
 const files = readdirSync(POSTS_DIR).filter((f) => f.endsWith(".md"));
 const articles = [];
+const articleBodies = new Map();       // slug -> rendered HTML, for the RSS feed
 
 for (const file of files) {
   const slug = basename(file, ".md");
@@ -174,6 +176,7 @@ for (const file of files) {
   const tags = (data.tags || []).map((t) => String(t).toUpperCase());
   const bodyHtml = marked.parse(content);
   const mins = data.read_mins || readingMins(bodyHtml);
+  articleBodies.set(slug, bodyHtml);
 
   articles.push({
     slug,
@@ -241,6 +244,7 @@ console.log(`\nBuilt ${articles.length} article(s) -> assets/articles-data.js`);
      links                         list of {label, href}; the first is the main button
      note                          a line shown where the buttons would be
      cover                         {src, compact, alt} for the featured films' posters
+     topics                        list: ml, spatial, ecology, weather, civic (the homepage filters)
 
    Where a figure needs its source kept beside it, put a YAML comment in the
    frontmatter: comments are read by people, not shipped.
@@ -352,6 +356,51 @@ if (projects.length) {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Project filters on the homepage.
+
+   Each project names its topics in frontmatter (topics: [ml, spatial]); a live
+   tool also counts as "live". The build stamps them on the project's homepage
+   card or row as data-topics, and writes the filter buttons, with counts,
+   between the PROJECT-FILTERS markers. A row with no project page (Student
+   Central) carries a hand-written data-topics, and is counted the same way.
+--------------------------------------------------------------------------- */
+const TOPICS = [
+  ["ml", "Machine learning"],
+  ["spatial", "Satellite & spatial"],
+  ["ecology", "Ecology & conservation"],
+  ["weather", "Weather & fire"],
+  ["civic", "Communities & services"],
+  ["live", "Live now"],
+];
+{
+  const HOME = join(ROOT, "index.html");
+  const known = new Set(TOPICS.map(([k]) => k));
+  let home = readFileSync(HOME, "utf8");
+  for (const p of projects) {
+    const topics = [...(p.data.topics || [])];
+    if (!topics.length) throw new Error(`projects/posts/${p.slug}.md: add topics: [...] (one or more of ${[...known].filter((k) => k !== "live").join(", ")})`);
+    for (const t of topics) if (!known.has(t) || t === "live") throw new Error(`projects/posts/${p.slug}.md: unknown topic "${t}"`);
+    if (p.data.live) topics.push("live");
+    const tag = new RegExp(`<(?:a|div)\\b[^>]*\\bid="${p.slug}"[^>]*>`);
+    if (!tag.test(home)) continue;   // the back-link check above already reports a missing anchor
+    home = home.replace(tag, (open) =>
+      open.replace(/\s+data-topics="[^"]*"/, "").replace(`id="${p.slug}"`, `id="${p.slug}" data-topics="${topics.join(" ")}"`));
+  }
+  const all = [...home.matchAll(/data-topics="([^"]*)"/g)].map((m) => m[1].split(" "));
+  const button = (key, label, n, on) =>
+    `        <button type="button" class="lib-filter" data-topic="${key}" aria-pressed="${on}">${label}<span class="count">${n}</span></button>`;
+  const bar =
+    `<!-- PROJECT-FILTERS:START -->\n` +
+    `      <div class="work-filters" data-work-filters role="group" aria-label="Filter projects by topic" hidden>\n` +
+    [button("", "All", all.length, true), ...TOPICS.map(([k, label]) => button(k, esc(label), all.filter((t) => t.includes(k)).length, false))].join("\n") +
+    `\n      </div>\n      <!-- PROJECT-FILTERS:END -->`;
+  if (!home.includes("<!-- PROJECT-FILTERS:START -->")) throw new Error("index.html: no <!-- PROJECT-FILTERS:START --> marker");
+  home = home.replace(/<!-- PROJECT-FILTERS:START -->[\s\S]*?<!-- PROJECT-FILTERS:END -->/, () => bar);
+  if (home !== readFileSync(HOME, "utf8")) writeFileSync(HOME, home);
+  console.log(`Project filters: ${all.length} projects across ${TOPICS.length} topics`);
+}
+
 // cards for the hand-written pages that have their own: About and the library
 for (const [file, name, card, alt] of [
   [join(ROOT, "about.html"), "about", { kicker: "About", title: "Harsh Rastogi", dek: "Data scientist in Darwin: satellite Earth observation, spatial machine learning and ecological monitoring on Northern Territory data.", portrait: "/assets/harsh-rastogi-portrait.webp" }, "About Harsh Rastogi"],
@@ -395,6 +444,49 @@ writeFileSync(join(ROOT, "sitemap.xml"), sm);
 console.log("Wrote sitemap.xml");
 
 /* ---------------------------------------------------------------------------
+   RSS feed.
+
+   /feed.xml lists every article, newest first, with its full text, so a
+   reader app shows the whole piece rather than a teaser. Its dates come from
+   the posts, never from the clock, so building twice writes the same file.
+--------------------------------------------------------------------------- */
+const rfc822 = (iso) => new Date(iso + "T00:00:00+09:30").toUTCString();
+const cdata = (s) => `<![CDATA[${String(s).replaceAll("]]>", "]]]]><![CDATA[>")}]]>`;
+// links inside a post are written for the site (/projects/x); a reader app
+// shows them somewhere else, so make them absolute
+const absolute = (html) => html.replace(/(href|src)="\/(?!\/)/g, `$1="${SITE}/`);
+const feedItems = articles.map((a) => {
+  const url = `${SITE}/articles/${a.slug}`;
+  return [
+    "    <item>",
+    `      <title>${esc(a.title)}</title>`,
+    `      <link>${url}</link>`,
+    `      <guid isPermaLink="true">${url}</guid>`,
+    `      <pubDate>${rfc822(a.date)}</pubDate>`,
+    `      <dc:creator>Harsh Rastogi</dc:creator>`,
+    ...a.tags.map((t) => `      <category>${esc(t.length <= 3 ? t : t.charAt(0) + t.slice(1).toLowerCase())}</category>`),   // AI stays AI
+    `      <description>${esc(a.dek)}</description>`,
+    `      <content:encoded>${cdata(absolute(articleBodies.get(a.slug)))}</content:encoded>`,
+    "    </item>",
+  ].join("\n");
+});
+const feed =
+  `<?xml version="1.0" encoding="UTF-8"?>\n` +
+  `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">\n` +
+  `  <channel>\n` +
+  `    <title>Harsh Rastogi · Writing</title>\n` +
+  `    <link>${SITE}/articles</link>\n` +
+  `    <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />\n` +
+  `    <description>Essays by Harsh Rastogi, a data scientist in Darwin, on data, the Territory and machine learning.</description>\n` +
+  `    <language>en-au</language>\n` +
+  (latestDate ? `    <lastBuildDate>${rfc822(latestDate)}</lastBuildDate>\n` : "") +
+  `    <image><url>${SITE}/android-chrome-192.png</url><title>Harsh Rastogi · Writing</title><link>${SITE}/articles</link></image>\n` +
+  feedItems.join("\n") + "\n" +
+  `  </channel>\n</rss>\n`;
+writeFileSync(join(ROOT, "feed.xml"), feed);
+console.log(`Wrote feed.xml (${articles.length} article(s))`);
+
+/* ---------------------------------------------------------------------------
    Asset versioning.
 
    Every HTML page references assets/*.css and assets/*.js by a bare path. A
@@ -419,6 +511,7 @@ const pages = [
   join(ROOT, "index.html"),
   join(ROOT, "about.html"),
   join(ROOT, "404.html"),
+  join(ROOT, "subscribe.html"),
   join(ROOT, "articles", "index.html"),
   ...articles.map((a) => join(OUT_DIR, `${a.slug}.html`)),
   ...projects.map((p) => join(PROJECTS_DIR, `${p.slug}.html`)),

@@ -688,6 +688,71 @@
 
 
   /* ==========================================================================
+     14. PROJECT FILTERS — narrow the featured films and the index by topic
+
+     The buttons and every card's data-topics are written by the build. The
+     choice is kept in the address (?topic=ml), so a filtered list can be
+     shared, and coming back from a project page finds it still filtered.
+  ========================================================================== */
+  function initWorkFilters() {
+    var bar = document.querySelector("[data-work-filters]");
+    if (!bar) return;
+    var buttons = [].slice.call(bar.querySelectorAll("[data-topic]"));
+    var items = [].slice.call(document.querySelectorAll("#work [data-topics], #index [data-topics]"));
+    var list = document.querySelector("#work .work__list");
+    var index = document.getElementById("index");
+    var status = document.querySelector("[data-work-status]");
+    var labels = {};
+    buttons.forEach(function (b) { labels[b.getAttribute("data-topic")] = b.firstChild.textContent; });
+
+    function apply(topic, animate) {
+      if (!(topic in labels)) topic = "";
+      var shown = 0;
+      items.forEach(function (el) {
+        var match = !topic || el.getAttribute("data-topics").split(" ").indexOf(topic) > -1;
+        var was = !el.hidden;
+        el.hidden = !match;
+        if (match) shown++;
+        el.classList.remove("is-filtered-in");
+        if (match && animate && !was) { void el.offsetWidth; el.classList.add("is-filtered-in"); }
+      });
+      // a group with nothing left in it goes too, heading and all
+      if (list) list.hidden = !list.querySelector("[data-topics]:not([hidden])");
+      if (index) index.hidden = !index.querySelector("[data-topics]:not([hidden])");
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-topic") === topic)); });
+      if (status) status.textContent = topic ? shown + " of " + items.length + " projects: " + labels[topic] : "All " + items.length + " projects";
+      return topic;
+    }
+
+    function current() {
+      try { return new URLSearchParams(window.location.search).get("topic") || ""; } catch (e) { return ""; }
+    }
+
+    var topic = apply(current(), false);
+    // arriving at /#gradaroo with a filter that hides it would land nowhere
+    var hash = window.location.hash;
+    if (topic && hash.length > 1) {
+      var target = null;
+      try { target = document.querySelector(hash); } catch (e) {}
+      if (target && target.closest("[hidden]")) topic = apply("", false);
+    }
+
+    bar.hidden = false;
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-topic]");
+      if (!b) return;
+      var t = apply(b.getAttribute("data-topic"), true);
+      try {
+        var url = new URL(window.location.href);
+        if (t) url.searchParams.set("topic", t); else url.searchParams.delete("topic");
+        url.hash = "";
+        history.replaceState(history.state, "", url.pathname + url.search);
+      } catch (err) {}
+      if (lenis && lenis.resize) lenis.resize();
+    });
+  }
+
+  /* ==========================================================================
      BOOT
   ========================================================================== */
   function boot() {
@@ -705,6 +770,7 @@
     initCurtain();
     initCardVideos();
     initEmail();
+    initWorkFilters();
     // reveals run last so any markup the other modules injected is observed
     initReveals();
     honourInboundHash();

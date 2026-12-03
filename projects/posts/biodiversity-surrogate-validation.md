@@ -4,6 +4,7 @@ seo_title: "Which open-data surrogate agrees with expert biodiversity assessment
 dek: "A pre-registered, multi-catchment test of open spatial surrogates against expert assessment. Vegetation-type rarity won, but only modestly: these are screens, not substitutes."
 order: 12
 code: RE·12
+topics: [spatial, ecology]
 pill: Research
 built_with: [Python, GDAL, NVIS v7, NT Land Systems, DEA Fractional Cover]
 links:

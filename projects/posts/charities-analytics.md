@@ -4,6 +4,7 @@ seo_title: "What predicts a charity's board size? Regression on the ACNC Charity
 dek: "Descriptive, predictive and diagnostic analysis of the ACNC Charity Register, from research-question design through to a finished visualisation pipeline."
 order: 16
 code: DA·16
+topics: [civic]
 pill: PRT564
 context: "PRT564 · Analysis lead in a team of four"
 built_with: [Python, OLS, Ridge and Lasso regression, Jupyter]

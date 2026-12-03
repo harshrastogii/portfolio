@@ -4,6 +4,7 @@ seo_title: "GambaWatch NT: satellite mapping of invasive gamba grass in the Top 
 dek: "A 20 m map of where gamba grass is likely across Darwin–Litchfield, from free Sentinel-1 and Sentinel-2 imagery. Tested against the NT Government's aerial weed surveys, it turned out to map gamba country, not the grass itself."
 order: 4
 code: NT·04
+topics: [ml, spatial, ecology]
 pill: Research
 context: Independent research
 built_with: [Google Earth Engine, Sentinel-1, Sentinel-2, MODIS, Gradient boosting, QGIS, Python]

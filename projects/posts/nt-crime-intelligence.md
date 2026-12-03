@@ -4,6 +4,7 @@ seo_title: "NT Crime Intelligence: Northern Territory crime per capita, 2008–2
 dek: "Switching from raw counts to per capita completely reorders which communities are most affected. How you frame the data decides who gets served by it."
 order: 11
 code: NT·11
+topics: [civic]
 pill: Live
 live: true
 built_with: [Python, Plotly Dash, GitHub Actions, Hugging Face Spaces]

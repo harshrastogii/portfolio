@@ -58,6 +58,7 @@ code: NT·04                  # required, as on the homepage row
 pill: Live                   # status label
 live: true                   # green pill
 context: PRT565              # optional: the unit or competition it was made for
+topics: [ml, spatial]       # homepage filters: ml, spatial, ecology, weather, civic
 built_with: [Python, LSTM]
 links:
   - { label: "Open PYRANTIS", href: "https://…" }      # first is the main button
@@ -89,16 +90,21 @@ A new project also needs its row on the homepage, linking to `/projects/<slug>`.
 2. renders every `articles/posts/*.md` through `articles/_article.template.html`
 3. regenerates `assets/articles-data.js` (the array the front end reads)
 4. renders every `projects/posts/*.md` through `projects/_project.template.html`
-5. writes `sitemap.xml`
-6. stamps every `assets/*.css|js` reference in every page with `?v=<content hash>`,
+5. stamps each project's topics on its homepage card or row (`data-topics`, plus
+   `live` for a live tool) and writes the filter buttons, with counts, between the
+   `<!-- PROJECT-FILTERS:… -->` markers in `index.html`
+6. writes `sitemap.xml` and `feed.xml` (the RSS feed: every article, full text, newest first;
+   people are sent to `/subscribe`, which explains it and links to Feedly and Inoreader)
+7. stamps every `assets/*.css|js` reference in every page with `?v=<content hash>`,
    so a deploy can't serve a visitor a stale stylesheet
-7. refreshes the `<noscript>` article list on the library page
+8. refreshes the `<noscript>` article list on the library page
 
 It is idempotent — running it twice produces identical files.
 
-**Do not hand-edit** `assets/articles-data.js`, `sitemap.xml`, the generated
+**Do not hand-edit** `assets/articles-data.js`, `sitemap.xml`, `feed.xml`, the generated
 `articles/<slug>.html` and `projects/<slug>.html` files, the `?v=` stamps, or anything between
-`<!-- PARTIAL:… -->` markers.
+`<!-- PARTIAL:… -->` or `<!-- PROJECT-FILTERS:… -->` markers, or `data-topics` on a
+project that has a page.
 
 ### The shared nav and footer
 
