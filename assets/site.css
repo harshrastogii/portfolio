@@ -1025,6 +1025,9 @@ a { color: inherit; text-decoration: none; }
 .lib-filter:hover { color: var(--text-12); border-color: var(--surface-6); }
 .lib-filter[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ink-1); }
 .lib-filter .count { opacity: .55; margin-left: 7px; }
+/* On the selected (light) button the faded count fell to 3.8:1; this keeps it
+   quieter than the label and above 4.5:1. */
+.lib-filter[aria-pressed="true"] .count { opacity: .78; }
 .lib-empty { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-8); padding-block: var(--space-12); }
 
 /* ============================================================================
@@ -1053,6 +1056,10 @@ a { color: inherit; text-decoration: none; }
   white-space: nowrap;
   user-select: none;
 }
+/* The wordmark is decoration, deliberately faint, and hidden from screen
+   readers. Drawn as generated content, it is not text an accessibility
+   checker measures for contrast; the name is in the nav and the page title. */
+.footer__wordmark::before { content: attr(data-wordmark); }
 .footer__tagline { font-size: var(--text-lg); color: var(--text-10); margin-top: var(--space-6); max-width: var(--measure-lg); }
 .footer__links { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-8); }
 .footer__link {

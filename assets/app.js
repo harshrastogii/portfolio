@@ -616,7 +616,11 @@
         if (entry.isIntersecting) start(v);
         else if (!v.paused) v.pause();
       });
-    }, { rootMargin: "300px 0px", threshold: 0.2 });
+    // No look-ahead margin: on a phone the first card sits just under the
+    // fold, and a 300px margin started its 3 MB film during page load, before
+    // anyone had scrolled. The poster is the film's first frame, so waiting
+    // until a fifth of the card is on screen shows nothing different.
+    }, { rootMargin: "0px", threshold: 0.2 });
 
     vids.forEach(function (v) { io.observe(v); });
   }
