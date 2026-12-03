@@ -52,7 +52,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
 <link rel="stylesheet" href="/assets/tokens.css?v=63a46c14" />
-<link rel="stylesheet" href="/assets/site.css?v=3eb9e097" />
+<link rel="stylesheet" href="/assets/site.css?v=0983141f" />
 
 <script type="application/ld+json">
 {
@@ -215,28 +215,10 @@
              data-cursor="View project" aria-label="ReachNT: the full project write-up">
           <div class="work-card work-card--film" style="--panel-bg:var(--ink-1)">
             <div class="work-card__media" aria-hidden="true">
-              <!-- Each preview is a short silent film made for this card:
-                   titles, figures and charts drawn in the frame at full
-                   resolution, with 3x screenshots of the live site animated
-                   inside it, on the site's own ground, type and colours. It
-                   loops seamlessly: the last frame is the first. 2560x1440
-                   covers the 1176px card on a 2x screen; cards 1280 device
-                   pixels or narrower get the 1280 cut, and the 4:3 phone card
-                   gets its own 4:3 edit, laid out for that shape rather than
-                   cropped. app.js chooses before anything loads; preload="none"
-                   keeps it all off the wire until the card is nearly in view. -->
-              <video class="work-card__video" data-card-video
-                     data-src-narrow="/assets/reachnt-1280.webm"
-                     data-src-compact="/assets/reachnt-4x3-1280.webm"
-                     data-src-compact-mp4="/assets/reachnt-4x3-1024.mp4"
-                     data-poster-compact="/assets/reachnt-4x3-cover.webp"
-                     poster="/assets/reachnt-cover.webp"
-                     width="2560" height="1440"
-                     muted loop playsinline disablepictureinpicture
-                     preload="none" tabindex="-1">
-                <source src="/assets/reachnt-2560.webm" type="video/webm; codecs=vp9" />
-                <source src="/assets/reachnt-1920.mp4" type="video/mp4; codecs=avc1.640028" />
-              </video>
+              <picture>
+                <source media="(max-width: 560px)" srcset="/assets/reachnt-4x3-cover.webp" />
+                <img src="/assets/reachnt-cover.webp" alt="" width="2560" height="1440" decoding="async" fetchpriority="high" />
+              </picture>
             </div>
           </div>
           </a>
@@ -256,18 +238,10 @@
             <div class="work-card__media" aria-hidden="true">
               <!-- Same build as the card above: a 16:9 and a 4:3 edit,
                    chosen by app.js for the card's shape. -->
-              <video class="work-card__video" data-card-video
-                     data-src-narrow="/assets/pyrantis-1280.webm"
-                     data-src-compact="/assets/pyrantis-4x3-1280.webm"
-                     data-src-compact-mp4="/assets/pyrantis-4x3-1024.mp4"
-                     data-poster-compact="/assets/pyrantis-4x3-cover.webp"
-                     poster="/assets/pyrantis-cover.webp"
-                     width="2560" height="1440"
-                     muted loop playsinline disablepictureinpicture
-                     preload="none" tabindex="-1">
-                <source src="/assets/pyrantis-2560.webm" type="video/webm; codecs=vp9" />
-                <source src="/assets/pyrantis-1920.mp4" type="video/mp4; codecs=avc1.640028" />
-              </video>
+              <picture>
+                <source media="(max-width: 560px)" srcset="/assets/pyrantis-4x3-cover.webp" />
+                <img src="/assets/pyrantis-cover.webp" alt="" width="2560" height="1440" loading="lazy" decoding="async" />
+              </picture>
             </div>
           </div>
           </a>
@@ -287,18 +261,10 @@
             <div class="work-card__media" aria-hidden="true">
               <!-- Same build as the card above: a 16:9 and a 4:3 edit,
                    chosen by app.js for the card's shape. -->
-              <video class="work-card__video" data-card-video
-                     data-src-narrow="/assets/underlink-1280.webm"
-                     data-src-compact="/assets/underlink-4x3-1280.webm"
-                     data-src-compact-mp4="/assets/underlink-4x3-1024.mp4"
-                     data-poster-compact="/assets/underlink-4x3-cover.webp"
-                     poster="/assets/underlink-cover.webp"
-                     width="2560" height="1440"
-                     muted loop playsinline disablepictureinpicture
-                     preload="none" tabindex="-1">
-                <source src="/assets/underlink-2560.webm" type="video/webm; codecs=vp9" />
-                <source src="/assets/underlink-1920.mp4" type="video/mp4; codecs=avc1.640028" />
-              </video>
+              <picture>
+                <source media="(max-width: 560px)" srcset="/assets/underlink-4x3-cover.webp" />
+                <img src="/assets/underlink-cover.webp" alt="" width="2560" height="1440" loading="lazy" decoding="async" />
+              </picture>
             </div>
           </div>
           </a>
@@ -564,7 +530,7 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
 <script src="/assets/articles-data.js?v=e7e26773" defer></script>
 <script src="/assets/articles.js?v=799fb2ee" defer></script>
-<script src="/assets/app.js?v=921be22d" defer></script>
+<script src="/assets/app.js?v=114fda48" defer></script>
 <script src="/assets/particle-text.js?v=5754c841" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 
