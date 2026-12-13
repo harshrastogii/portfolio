@@ -371,6 +371,7 @@ const TOPICS = [
   ["ecology", "Ecology & conservation"],
   ["weather", "Weather & fire"],
   ["civic", "Communities & services"],
+  ["web", "Client websites"],
   ["live", "Live now"],
 ];
 {

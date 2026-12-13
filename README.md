@@ -58,7 +58,7 @@ code: NT·04                  # required, as on the homepage row
 pill: Live                   # status label
 live: true                   # green pill
 context: PRT565              # optional: the unit or competition it was made for
-topics: [ml, spatial]       # homepage filters: ml, spatial, ecology, weather, civic
+topics: [ml, spatial]       # homepage filters: ml, spatial, ecology, weather, civic, web
 built_with: [Python, LSTM]
 links:
   - { label: "Open PYRANTIS", href: "https://…" }      # first is the main button
