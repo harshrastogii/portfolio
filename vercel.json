@@ -4,7 +4,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/projects", "destination": "/#work", "permanent": false }
+    { "source": "/projects", "destination": "/#work", "permanent": false },
+    { "source": "/projects/rainsignal", "destination": "/#work", "permanent": true },
+    { "source": "/projects/nt-conservation-exposure", "destination": "/#work", "permanent": true }
   ],
   "headers": [
     {
