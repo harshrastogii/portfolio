@@ -73,6 +73,7 @@
     </div>
     <button class="nav__caret" type="button" aria-expanded="false" aria-controls="nav-menu"
             aria-label="Open menu" data-nav-toggle>
+      <span class="nav__caret-label">Menu</span>
       <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
         <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
@@ -104,18 +105,23 @@
 <main>
   <div class="container">
 
+    <!-- header, facts, cover: phones show the cover before the facts -->
+    <div class="project-top">
     <header class="article-head">
       <a class="article-back" href="/#{{SLUG}}">&larr; All work</a>
       <p class="article-meta">{{META}}</p>
       <h1 class="article-title">{{TITLE}}</h1>
       <p class="article-dek">{{DEK}}</p>
 {{ACTIONS}}
-      <dl class="project-facts">
-{{FACTS}}
-      </dl>
     </header>
 
+    <dl class="project-facts">
+{{FACTS}}
+    </dl>
+
 {{COVER}}
+    </div>
+
     <div class="reading">
       <article class="prose" id="prose">
 {{BODY}}

@@ -52,7 +52,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
 <link rel="stylesheet" href="/assets/tokens.css?v=63a46c14" />
-<link rel="stylesheet" href="/assets/site.css?v=63ea0543" />
+<link rel="stylesheet" href="/assets/site.css?v=b62c3ca1" />
 
 <script type="application/ld+json">
 {
@@ -103,6 +103,7 @@
     </div>
     <button class="nav__caret" type="button" aria-expanded="false" aria-controls="nav-menu"
             aria-label="Open menu" data-nav-toggle>
+      <span class="nav__caret-label">Menu</span>
       <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
         <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
@@ -331,6 +332,7 @@
         <a class="index__row" id="avian-observatory" data-topics="ml ecology" href="/projects/avian-observatory">
           <span class="index__num">NT&middot;04</span>
           <span class="index__name">Avian Observatory <span class="pill">Research</span></span>
+          <span class="index__brief">Identifies 449 local bird species by sound: right 80.6% of the time, against BirdNET&rsquo;s 65.7%.</span>
           <span class="index__note">Pointed at Territory audio, BirdNET confidently answers Bicknell&rsquo;s Thrush &mdash; a bird of the north-eastern US. A model for 449 local species is right 80.6% of the time on 537 recordings from 2026 (BirdNET: 65.7%) and identifies uploads online. Call times alone pick out 10 of 11 night birds.</span>
           <span class="index__go">Read &rarr;</span>
         </a>
@@ -338,6 +340,7 @@
         <a class="index__row" id="gradaroo" data-topics="ml civic live" href="/projects/gradaroo">
           <span class="index__num">ML&middot;05</span>
           <span class="index__name">Gradaroo <span class="pill is-live">Live</span></span>
+          <span class="index__brief">An AI career platform for Australian students: live jobs, resume tools and a voice assistant.</span>
           <span class="index__note">An AI career platform for Australian students and graduates — live jobs from job boards and employers' own careers pages, who hires from each of 40 universities, resume and cover-letter tools, local events, and Roo, a voice assistant. AI output is checked by code, not taken on trust.</span>
           <span class="index__go">Read &rarr;</span>
         </a>
@@ -349,6 +352,7 @@
         <a class="index__row" id="conflux" data-topics="ml weather" href="/projects/conflux">
           <span class="index__num">NT&middot;06</span>
           <span class="index__name">Conflux <span class="pill">Research</span></span>
+          <span class="index__brief">Checks weather and sea sensors every three hours, and says whether an alarm looks like a fault or real weather.</span>
           <span class="index__note">Weather and sea, checked together every three hours: BOM stations across the Territory and AIMS sensors off Darwin. Five detectors, tested on real sensor faults Australia-wide, and a language model that says whether each alarm looks like a broken sensor or real weather.</span>
           <span class="index__go">Read &rarr;</span>
         </a>
@@ -358,6 +362,7 @@
         <a class="index__row" id="gambawatch" data-topics="ml spatial ecology" href="/projects/gambawatch">
           <span class="index__num">NT&middot;07</span>
           <span class="index__name">GambaWatch NT <span class="pill">Research</span></span>
+          <span class="index__brief">Mapping invasive gamba grass from satellite images. So far it finds gamba country, not the grass itself.</span>
           <span class="index__note">Free Sentinel-1 and Sentinel-2 imagery mapped where invasive gamba grass is likely across Darwin–Litchfield. Tested against the NT Government's aerial weed surveys, the map found gamba country rather than the grass itself, so the next version trains on recorded absences.</span>
           <span class="index__go">Read &rarr;</span>
         </a>
@@ -365,6 +370,7 @@
         <a class="index__row" id="terraiq" data-topics="weather live" href="/projects/terraiq">
           <span class="index__num">NT&middot;08</span>
           <span class="index__name">TerraIQ <span class="pill is-live">Live</span></span>
+          <span class="index__brief">A weather memory from 44 BOM stations, holding what the public feed drops after 72 hours.</span>
           <span class="index__note">A Territory-wide weather memory built from 44 BOM stations, holding what the public feed drops after 72 hours. It collects and checks itself on a schedule, with no server to run.</span>
           <span class="index__go">Read &rarr;</span>
         </a>
@@ -376,6 +382,7 @@
         <a class="index__row" id="bushmetrics" data-topics="spatial ecology live" href="/projects/bushmetrics">
           <span class="index__num">NT&middot;09</span>
           <span class="index__name">BushMetrics <span class="pill is-live">Live</span></span>
+          <span class="index__brief">24.6% of the Territory is protected, but only 8 of 25 bioregions meet the 30% target.</span>
           <span class="index__note">24.6% of the Territory is protected, and Traditional Owners manage or co-manage 92.6% of it. 8 of 25 bioregions meet the 30% target; the gaps run through the pastoral middle, down to 0.7% on the Sturt Plateau.</span>
           <span class="index__go">Read &rarr;</span>
         </a>
@@ -383,6 +390,7 @@
         <a class="index__row" id="nt-crime-intelligence" data-topics="civic live" href="/projects/nt-crime-intelligence">
           <span class="index__num">NT&middot;10</span>
           <span class="index__name">NT Crime Intelligence <span class="pill is-live">Live</span></span>
+          <span class="index__brief">Switching from raw counts to per capita completely reorders which communities are most affected.</span>
           <span class="index__note">Switching from raw counts to per capita completely reorders which communities are most affected. How you frame the data decides who gets served by it.</span>
           <span class="index__go">Read &rarr;</span>
         </a>
@@ -390,6 +398,7 @@
         <a class="index__row" id="roadstate" data-topics="civic live" href="/projects/roadstate">
           <span class="index__num">NT&middot;11</span>
           <span class="index__name">RoadState <span class="pill is-live">Live</span></span>
+          <span class="index__brief">The Territory&rsquo;s road problem is seasonal access, not congestion: 66% of closures begin in the wet.</span>
           <span class="index__note">The Territory's real road problem is seasonal access, not congestion: 78% of traffic sits in Darwin, and 66% of the year's closures begin in the wet.</span>
           <span class="index__go">Read &rarr;</span>
         </a>
@@ -397,6 +406,7 @@
         <a class="index__row" id="biodiversity-surrogate-validation" data-topics="spatial ecology" href="/projects/biodiversity-surrogate-validation">
           <span class="index__num">RE&middot;12</span>
           <span class="index__name">Biodiversity Surrogate Validation <span class="pill">Research</span></span>
+          <span class="index__brief">Can open spatial data stand in for expert assessment? A screen, not a substitute.</span>
           <span class="index__note">A pre-registered, multi-catchment test of open spatial surrogates against expert assessment. Vegetation-type rarity won, but only modestly — these are screens, not substitutes.</span>
           <span class="index__go">Read &rarr;</span>
         </a>
@@ -404,6 +414,7 @@
         <a class="index__row" id="armawatch" data-topics="civic" href="/projects/armawatch">
           <span class="index__num">CIV&middot;13</span>
           <span class="index__name">ArmaWatch <span class="pill">Delivery</span></span>
+          <span class="index__brief">A map of 127 Australian weapons-industry sites, rebuilt for Wage Peace.</span>
           <span class="index__note">A mobile-friendly rebuild of Wage Peace's Australian weapons-industry map — 127 sites, clustered mapping, filters, live summaries and CSV export for research and journalism.</span>
           <span class="index__go">Read &rarr;</span>
         </a>
@@ -411,6 +422,7 @@
         <a class="index__row" id="keynest" data-topics="web live" href="/projects/keynest">
           <span class="index__num">WEB&middot;14</span>
           <span class="index__name">KeyNest <span class="pill is-live">Client</span></span>
+          <span class="index__brief">A Dubai property website I built for a client, with listings that update themselves.</span>
           <span class="index__note">A UAE property advisory site, with 1,733 Dubai projects kept current by an agent that runs every Friday.</span>
           <span class="index__go">Read &rarr;</span>
         </a>
@@ -418,6 +430,7 @@
         <a class="index__row" id="charities-analytics" data-topics="civic" href="/projects/charities-analytics">
           <span class="index__num">DA&middot;15</span>
           <span class="index__name">Australian Charities Analytics <span class="pill">PRT564</span></span>
+          <span class="index__brief">Analysis of the ACNC Charity Register, from research question to finished visualisations.</span>
           <span class="index__note">Descriptive, predictive and diagnostic analysis on the ACNC Charity Register — research-question design through to a finished visualisation pipeline.</span>
           <span class="index__go">Read &rarr;</span>
         </a>
@@ -548,7 +561,7 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
 <script src="/assets/articles-data.js?v=88bc08ad" defer></script>
 <script src="/assets/articles.js?v=799fb2ee" defer></script>
-<script src="/assets/app.js?v=e27afbd8" defer></script>
+<script src="/assets/app.js?v=5425784c" defer></script>
 <script src="/assets/particle-text.js?v=5754c841" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 

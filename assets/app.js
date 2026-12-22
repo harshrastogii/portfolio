@@ -465,18 +465,19 @@
       document.documentElement.style.overflow = "";
       if (lenis) lenis.start();
       intro.classList.add("is-leaving");
-      setTimeout(function () { intro.classList.add("is-done"); }, 1100);
+      setTimeout(function () { intro.classList.add("is-done"); }, 650);
     }
 
-    // let the name sit for a beat, and don't lift before the fonts have
-    // settled or the reveal lands on a page that is still reflowing
-    var hold = new Promise(function (r) { setTimeout(r, 900); });
+    // a short beat for the name, and don't lift before the fonts have settled
+    // or the reveal lands on a page that is still reflowing. Kept brief: until
+    // the panel is gone nobody can read anything.
+    var hold = new Promise(function (r) { setTimeout(r, 250); });
     var fonts = document.fonts && document.fonts.ready
       ? document.fonts.ready
       : Promise.resolve();
 
-    Promise.all([hold, fonts]).then(function () { setTimeout(finish, 120); });
-    setTimeout(finish, 3500); // never trap the page on a slow font
+    Promise.all([hold, fonts]).then(finish);
+    setTimeout(finish, 1200); // never trap the page on a slow font
   }
 
   /* ==========================================================================

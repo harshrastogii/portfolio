@@ -49,7 +49,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
 <link rel="stylesheet" href="/assets/tokens.css?v=63a46c14" />
-<link rel="stylesheet" href="/assets/site.css?v=63ea0543" />
+<link rel="stylesheet" href="/assets/site.css?v=b62c3ca1" />
 
 <script type="application/ld+json">
 {
@@ -88,6 +88,7 @@
     </div>
     <button class="nav__caret" type="button" aria-expanded="false" aria-controls="nav-menu"
             aria-label="Open menu" data-nav-toggle>
+      <span class="nav__caret-label">Menu</span>
       <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
         <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
@@ -119,6 +120,8 @@
 <main>
   <div class="container">
 
+    <!-- header, facts, cover: phones show the cover before the facts -->
+    <div class="project-top">
     <header class="article-head">
       <a class="article-back" href="/#conflux">&larr; All work</a>
       <p class="article-meta"><span>NT·06</span></p>
@@ -126,12 +129,13 @@
       <p class="article-dek">Weather and sea, checked together every three hours: BOM stations across the Territory and AIMS sensors off Darwin, with five detectors and a language model that reads each alarm.</p>
 
       <p class="project-note">The dashboard is private until the research paper is published, so there is no link to it yet.</p>
-      <dl class="project-facts">
+    </header>
+
+    <dl class="project-facts">
         <div><dt>Status</dt><dd><span class="pill">Research</span></dd></div>
         <div><dt>Made for</dt><dd>PRT661</dd></div>
         <div><dt>Built with</dt><dd>Python &middot; Isolation Forest &middot; LSTM autoencoder &middot; STL &middot; Next.js &middot; Cloudflare Workers &middot; GitHub Actions</dd></div>
-      </dl>
-    </header>
+    </dl>
 
     <figure class="project-cover">
       <div class="project-cover__frame">
@@ -141,6 +145,8 @@
       </div>
       <figcaption class="project-cover__caption">How the pipeline fits together. The dashboard itself is private until the paper is published.</figcaption>
     </figure>
+
+    </div>
 
     <div class="reading">
       <article class="prose" id="prose">
@@ -232,7 +238,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-<script src="/assets/app.js?v=e27afbd8" defer></script>
+<script src="/assets/app.js?v=5425784c" defer></script>
 <script src="/assets/article-page.js?v=870a72bf" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 
