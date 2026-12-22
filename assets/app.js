@@ -324,31 +324,28 @@
   }
 
   /* ==========================================================================
-     7. APPROACH STACK — the odometer counts along with the visible card
+     7. APPROACH — the big number counts along with the row being read
   ========================================================================== */
-  function initStack() {
-    var stack = document.querySelector("[data-stack]");
-    if (!stack) return;
-    var cards = [].slice.call(stack.querySelectorAll(".stack__card"));
-    var col = stack.querySelector(".odo__col");
-    if (!cards.length || !col) return;
+  function initApproach() {
+    var root = document.querySelector("[data-approach]");
+    if (!root) return;
+    var items = [].slice.call(root.querySelectorAll(".approach__item"));
+    var col = root.querySelector(".odo__col");
+    if (!items.length || !col) return;
 
     var ticking = false;
     function update() {
       ticking = false;
-      /* The active card is the last one whose top edge has crossed a little
-         past the middle of the viewport — by then it is the card the reader
-         is actually looking at, even though the one beneath is still pinned. */
-      // panels pin just above mid-screen, so that is where the count turns over
-      var anchor = window.innerHeight * 0.34;
+      // the number names the row it is sitting beside: the last one whose top
+      // is above the number's own middle
+      var box = col.parentNode.getBoundingClientRect();
+      var anchor = box.top + box.height / 2;
       var active = 0;
-      cards.forEach(function (card, i) {
-        if (card.getBoundingClientRect().top <= anchor) active = i;
+      items.forEach(function (item, i) {
+        if (item.getBoundingClientRect().top <= anchor) active = i;
       });
-      /* The clip is one step tall, so the column moves by whole steps. The
-         panels themselves need no transform: each one's background is the
-         page colour, so sliding up wipes the one before it. */
-      col.style.transform = "translateY(calc(" + (-active) + " * var(--space-7)))";
+      // the clip is one step tall, so the column moves by whole steps
+      col.style.transform = "translateY(calc(" + (-active) + " * var(--odo-step)))";
     }
     window.addEventListener("scroll", function () {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
@@ -763,7 +760,7 @@
     initButtons();
     initHero();
     initMarquee();
-    initStack();
+    initApproach();
     initCursor();
     initGrain();
     initIntro();

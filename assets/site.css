@@ -122,9 +122,8 @@ a { color: inherit; text-decoration: none; }
 /* The grain sits ON TOP of the page, not behind it.
 
    Behind it (z-index -1) the texture only showed through wherever a section
-   happened to be transparent, so every opaque surface — the stacked cards,
-   the sticky header behind them, the article cards — punched a flat black
-   hole in it. Film grain is a property of the whole image, so it belongs in
+   happened to be transparent, so every opaque surface, such as the article
+   cards, punched a flat black hole in it. Film grain is a property of the whole image, so it belongs in
    front of everything, blended and faint. It stays under the nav and the
    cursor, which should read as chrome rather than as part of the picture. */
 .grain {
@@ -531,6 +530,13 @@ a { color: inherit; text-decoration: none; }
    word reads as dissolving into dots rather than being swapped for them. */
 .particle-word__source { display: inline-block; transition: opacity .45s ease-out; }
 .particle-word.is-live .particle-word__source { opacity: 0; }
+/* Once the dots have drawn the word they hand it back to the real type, and
+   take over again only while a pointer or finger is on it. The way out is
+   quick, so the letters are gone before the dots have moved far. */
+.particle-word.has-settled .particle-word__source { transition-duration: .12s; }
+.particle-word.is-solid .particle-word__source { opacity: 1; transition-duration: .3s; }
+.particle-word__canvas { transition: opacity .12s ease-out; }
+.particle-word.is-solid .particle-word__canvas { opacity: 0; transition: opacity .3s ease-out .2s; }
 /* Particles scatter well outside the glyph box. The clip that drove the
    entrance animation has done its job by the time the canvas takes over, so
    it is opened to stop it shearing the field. */
@@ -834,76 +840,74 @@ a { color: inherit; text-decoration: none; }
 
 
 /* ============================================================================
-   7. APPROACH — text that stacks, not cards that stack
+   7. APPROACH — the one light section
 
-   There is no card here: each panel's background is the page's own colour, so
-   as the next one slides up it wipes the last cleanly and the section reads as
-   one column of text replacing itself. An earlier version drew bordered,
-   rounded, lighter panels, which turned it into a pile of boxes.
-
-   The geometry is deliberate and interdependent. Each panel is half the
-   viewport tall and pins just above the middle of the screen. The label block
-   is stretched to the height of the whole run and then pulled back up by
-   almost exactly the same amount, which leaves it barely any room in the flow
-   while giving its sticky header the full run to travel through.
+   A full-width ivory band that breaks up the dark page. The rows are plain
+   rows: they used to be pinned panels that slid over one another, and because
+   every panel was the page's own colour, one heading cut through the last one
+   mid-sentence. On wide screens the label and a large number stay beside the
+   list and the number counts along; on narrow ones each row carries its own.
 ============================================================================ */
-.stack { position: relative; }
+.section--ivory { background: var(--ivory-1); color: var(--ink-1); }
+.section--ivory .section-label { color: var(--ink-8); }
+.section--ivory ::selection { background: var(--teal-5); color: var(--ivory-1); }
 
-.stack__label-wrap {
-  height: calc(var(--card-count) * 50vh - 50vh + 129px);
-  margin-bottom: calc(50vh - var(--card-count) * 50vh + 1rem);
-  pointer-events: none;
-}
-.stack__header {
-  position: sticky;
-  top: calc(32vh - 170px);
-  z-index: var(--z-sticky);
-}
-.stack__label {
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-widest);
-  text-transform: uppercase;
-  color: var(--ink-9);
-  margin-bottom: var(--space-20);
-}
+.approach { display: grid; grid-template-columns: 4fr 8fr; gap: var(--space-10); }
+.approach__aside { position: sticky; top: calc(var(--nav-height) + var(--space-16)); align-self: start; }
+
 /* an odometer: a column of numbers translated by the active index */
-.odo { display: flex; align-items: baseline; height: var(--space-7); overflow: hidden; }
+.odo { --odo-step: 128px; height: var(--odo-step); overflow: hidden; }
 .odo__col { display: block; transition: transform var(--duration-slower) var(--ease-out-expo); }
 .odo__col span {
   display: block;
-  height: var(--space-7); line-height: var(--space-7);
+  height: var(--odo-step); line-height: var(--odo-step);
   font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-widest);
-  color: var(--blue-9);
-}
-
-.stack__card {
-  position: sticky;
-  top: calc(32vh - 25px);
-  display: flex; flex-direction: column;
-  width: 100%; height: 50vh;
-  background: var(--surface);
-  transform-origin: center top;
-}
-.stack__card h3 {
-  font-family: var(--font-display);
-  font-size: var(--text-4xl);
+  font-size: 120px;
   font-weight: var(--weight-regular);
   letter-spacing: var(--tracking-tighter);
-  line-height: var(--leading-tight);
-  color: var(--text-12);
-  margin-bottom: var(--space-7);
-  max-width: 22ch;
+  font-variant-numeric: tabular-nums;
+  color: var(--teal-5);
 }
-.stack__card p {
+
+.approach__list { list-style: none; counter-reset: approach; }
+.approach__item {
+  counter-increment: approach;
+  padding-block: var(--space-12);
+  border-top: 1px solid var(--ivory-3);
+}
+.approach__item:first-child { padding-top: 0; border-top: 0; }
+.approach__item:last-child { padding-bottom: 0; }
+.approach__item h3 {
+  font-family: var(--font-display);
   font-size: var(--text-3xl);
-  font-weight: var(--weight-regular);
-  line-height: var(--leading-snug);
-  color: var(--text-9);
-  max-width: 36ch;
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  color: var(--ink-1);
+  margin-bottom: var(--space-5);
+  text-wrap: balance;
+}
+.approach__item p {
+  font-size: var(--text-xl);
+  line-height: var(--leading-normal);
+  color: var(--ink-7);
+  max-width: var(--measure-lg);
+}
+@media (max-width: 860px) {
+  .approach { display: block; }
+  .approach__aside { position: static; }
+  .odo { display: none; }
+  .approach__item { padding-block: var(--space-9); }
+  .approach__item::before {
+    content: counter(approach, decimal-leading-zero);
+    display: block; margin-bottom: var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-none);
+    color: var(--teal-5);
+  }
+  .approach__item p { font-size: var(--text-lg); }
 }
 
 /* ============================================================================
@@ -1190,8 +1194,12 @@ a { color: inherit; text-decoration: none; }
   font-variant-numeric: tabular-nums;
 }
 .prose th, .prose td { padding: var(--space-3) var(--space-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--surface-3); }
-.prose th { font-family: var(--font-mono); font-size: var(--text-2xs); font-weight: var(--weight-medium); letter-spacing: var(--tracking-wider); text-transform: uppercase; color: var(--text-9); white-space: nowrap; }
+.prose th { font-family: var(--font-mono); font-size: var(--text-2xs); font-weight: var(--weight-medium); letter-spacing: var(--tracking-wider); text-transform: uppercase; color: var(--text-9); vertical-align: bottom; }
 .prose td:first-child, .prose th:first-child { padding-left: 0; }
+@media (max-width: 560px) {
+  .prose th, .prose td { padding-inline: var(--space-2); }
+  .prose th { letter-spacing: 0; }
+}
 
 /* ---- project pages: the same reading view, plus what the work is and
         where to open it ------------------------------------------------- */
@@ -1338,22 +1346,11 @@ a { color: inherit; text-decoration: none; }
   .hero__eyebrow { gap: var(--space-2) var(--space-3); }
   .hero__eyebrow .dot { display: none; }
 
-  .stack__card { height: auto; min-height: 46vh; padding-bottom: var(--space-8); }
-  /* small enough that a pinned panel's last line clears the menu pill: the next
-     panel covers it, so anything below the pill is never seen */
-  .stack__card p { font-size: var(--text-2xl); }
-  .stack__card h3 { margin-bottom: var(--space-5); }
-  .stack__label { margin-bottom: var(--space-10); }
   .offer-card { min-height: auto; padding: var(--space-7); }
   .work-item__title { font-size: var(--text-2xl); }
   .footer { padding-top: var(--space-20); }
   .footer__wordmark { margin-top: var(--space-16); }
   .footer__legal { flex-direction: column; gap: var(--space-2); }
-}
-/* the shortest phones (iPhone SE with the browser bars showing) */
-@media (max-width: 768px) and (max-height: 620px) {
-  .stack__card p { font-size: var(--text-xl); }
-  .stack__card h3 { margin-bottom: var(--space-4); }
 }
 
 @media (max-width: 560px) {

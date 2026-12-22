@@ -21,6 +21,10 @@
   --ink-11: #c0c3c9;
   --ink-12: #e6e8ec;
 
+  /* ---- ivory: the one light surface ---------------------------------- */
+  --ivory-1: #f3eee2;
+  --ivory-3: #d9d2c2;
+
   /* ---- teal: the primary accent (from the brand gradient) ------------ */
   --teal-1:  #041518;
   --teal-2:  #062229;
@@ -89,7 +93,8 @@
   --accent-dim:  var(--teal-7);
   --accent-deep: var(--teal-3);
 
-  --nav-scrolled-bg: color-mix(in srgb, var(--ink-2) 72%, transparent);
+  /* dense enough that the menu's grey text stays readable over the ivory band */
+  --nav-scrolled-bg: color-mix(in srgb, var(--ink-2) 90%, transparent);
   --nav-mobile-bg:   color-mix(in srgb, var(--ink-2) 88%, transparent);
 
   --grain-rgb: 150, 158, 168;

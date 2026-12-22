@@ -166,9 +166,9 @@ partials/footer.html           the shared part of the footer
 
 assets/tokens.css              design tokens — colour scales, type, space, motion
 assets/site.css                every component, built only from those tokens
-assets/app.js                  nav, reveals, marquee, stacked cards, cursor,
+assets/app.js                  nav, reveals, marquee, counting number, cursor,
                                grain, page curtain, smooth scroll
-assets/particle-text.js        the hero word that scatters under the cursor
+assets/particle-text.js        the hero word: dots that settle into solid type
 assets/articles.js             renders article cards on all three surfaces
 assets/article-page.js         reading view: byline, TOC, progress, scroll-spy
 
