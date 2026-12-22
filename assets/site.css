@@ -384,6 +384,13 @@ a { color: inherit; text-decoration: none; }
    unsigned on a phone.
 -------------------------------------------------------------------- */
 @media (max-width: 768px) and (orientation: portrait), (max-width: 599px) {
+  /* Every page's first block leaves room for a nav at the top. With the nav
+     down here that room is just an empty strip, so --page-top replaces it. */
+  :root { --page-top: calc(var(--space-10) + env(safe-area-inset-top)); }
+  /* the portrait file has its own dark headroom above the hair; without this
+     it reads as a second gap under the "About" label */
+  .about-page .section-label { margin-bottom: 0; }
+
   .email-toast {
     bottom: auto; top: calc(var(--space-5) + env(safe-area-inset-top));
     transform: translate(-50%, -12px) scale(.96);
@@ -457,7 +464,7 @@ a { color: inherit; text-decoration: none; }
   position: relative;
   min-height: 100svh;
   display: flex; flex-direction: column; justify-content: center;
-  padding-block: calc(var(--nav-height) + 80px) var(--space-24);
+  padding-block: var(--page-top, calc(var(--nav-height) + 80px)) var(--space-24);
 }
 .hero__eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-8); }
 .hero__eyebrow .dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .6; }
@@ -888,7 +895,7 @@ a { color: inherit; text-decoration: none; }
    on narrow screens it sits above the text at a modest size, so the words,
    not the picture, fill the first screen.
 ============================================================================ */
-.about-page { padding-block-start: calc(var(--nav-height) + 90px); }
+.about-page { padding-block-start: var(--page-top, calc(var(--nav-height) + 90px)); }
 .about {
   display: grid;
   grid-template-columns: minmax(220px, 4fr) 7fr;
@@ -1082,7 +1089,7 @@ a { color: inherit; text-decoration: none; }
 ============================================================================ */
 .progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: var(--accent); z-index: var(--z-nav); }
 
-.article-head { padding-block: calc(var(--nav-height) + 90px) var(--space-10); max-width: 860px; }
+.article-head { padding-block: var(--page-top, calc(var(--nav-height) + 90px)) var(--space-10); max-width: 860px; }
 .article-back { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-wider); text-transform: uppercase; color: var(--text-8); margin-bottom: var(--space-8); transition: color var(--duration-base); }
 .article-back:hover { color: var(--accent); }
 .article-title {
@@ -1263,7 +1270,7 @@ a { color: inherit; text-decoration: none; }
      clear of it, including the home-indicator inset */
   body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 
-  .hero { min-height: auto; padding-block: calc(var(--nav-height) + 72px) var(--space-16); }
+  .hero { min-height: auto; padding-block: var(--page-top, calc(var(--nav-height) + 72px)) var(--space-16); }
   .hero__eyebrow { gap: var(--space-2) var(--space-3); }
   .hero__eyebrow .dot { display: none; }
 
