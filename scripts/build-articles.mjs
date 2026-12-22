@@ -241,10 +241,11 @@ console.log(`\nBuilt ${articles.length} article(s) -> assets/articles-data.js`);
      seo_title                     a descriptive <title>; defaults to title
      context                       what it was made for (a unit, a competition)
      built_with                    list, shown under "Built with"
+     runs_on                       for an app people install: "macOS, Windows, Linux"
      links                         list of {label, href}; the first is the main button
      note                          a line shown where the buttons would be
      cover                         {src, compact, alt} for the featured films' posters
-     topics                        list: ml, spatial, ecology, weather, civic (the homepage filters)
+     topics                        list: ml, spatial, ecology, weather, civic, web, app (the homepage filters)
 
    Where a figure needs its source kept beside it, put a YAML comment in the
    frontmatter: comments are read by people, not shipped.
@@ -284,6 +285,7 @@ if (projects.length) {
 
     const facts = [["Status", pill(d)]];
     if (d.context) facts.push(["Made for", esc(d.context)]);
+    if (d.runs_on) facts.push(["Runs on", esc(d.runs_on)]);
     if (d.built_with?.length) facts.push(["Built with", d.built_with.map(esc).join(" &middot; ")]);
     const factsHtml = facts.map(([k, v]) => `        <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n");
 
@@ -311,13 +313,18 @@ if (projects.length) {
 
     const jsonld = {
       "@context": "https://schema.org",
-      "@type": "CreativeWork",
+      "@type": d.runs_on ? "SoftwareApplication" : "CreativeWork",
       name: d.title,
       headline: d.seo_title || d.title,
       description: d.dek,
       url: canonical,
       mainEntityOfPage: canonical,
       keywords: (d.built_with || []).join(", ") || undefined,
+      ...(d.runs_on ? {
+        operatingSystem: d.runs_on,
+        applicationCategory: "MultimediaApplication",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "AUD" },
+      } : {}),
       author: { "@type": "Person", "@id": `${SITE}/#harsh-rastogi`, name: "Harsh Rastogi", url: `${SITE}/` },
       ...(links.find((l) => external(l.href)) ? { sameAs: links.filter((l) => external(l.href)).map((l) => l.href) } : {}),
     };
@@ -372,6 +379,7 @@ const TOPICS = [
   ["weather", "Weather & fire"],
   ["civic", "Communities & services"],
   ["web", "Client websites"],
+  ["app", "Apps"],
   ["live", "Live now"],
 ];
 {

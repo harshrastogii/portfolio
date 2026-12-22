@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hearsay: one free desktop app for eight speech-to-text services — Harsh Rastogi</title>
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2"/>
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=2"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2"/>
+<link rel="manifest" href="/site.webmanifest?v=2"/>
+<link rel="alternate" type="application/rss+xml" title="Harsh Rastogi · Writing" href="https://harshrastogi.au/feed.xml" />
+
+<meta name="description" content="A free, open-source desktop app that turns recordings into transcripts with any of eight speech-to-text services, using your own API key." />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="theme-color" content="#101112" />
+<meta name="color-scheme" content="dark" />
+
+<meta property="og:title" content="Hearsay: one free desktop app for eight speech-to-text services" />
+<meta property="og:description" content="A free, open-source desktop app that turns recordings into transcripts with any of eight speech-to-text services, using your own API key." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://harshrastogi.au/projects/hearsay" />
+<meta property="og:locale" content="en_AU" />
+<meta property="og:image" content="https://harshrastogi.au/assets/og/project-hearsay-0875544e.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Hearsay — A free, open-source desktop app that turns recordings into transcripts with any of eight speech-to-text services, using your own API key." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://harshrastogi.au/projects/hearsay" />
+
+<script>
+/* Reveal styles are gated behind html.js so the page reads fine with
+   scripting off. That leaves one failure mode: the class is set, then the
+   scripts fail to load or throw, and the gated content stays hidden. The
+   timer below removes the gate if the app never reports that it booted, so
+   the worst case is a page without animation rather than a blank one. */
+(function () {
+  var el = document.documentElement;
+  el.classList.add('js');
+  setTimeout(function () {
+    if (!el.hasAttribute('data-booted')) el.classList.remove('js');
+  }, 4000);
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="/assets/tokens.css?v=63a46c14" />
+<link rel="stylesheet" href="/assets/site.css?v=510d9429" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Hearsay",
+  "headline": "Hearsay: one free desktop app for eight speech-to-text services",
+  "description": "A free, open-source desktop app that turns recordings into transcripts with any of eight speech-to-text services, using your own API key.",
+  "url": "https://harshrastogi.au/projects/hearsay",
+  "mainEntityOfPage": "https://harshrastogi.au/projects/hearsay",
+  "keywords": "Tauri 2, Rust, React, TypeScript, Tailwind CSS",
+  "operatingSystem": "macOS, Windows, Linux",
+  "applicationCategory": "MultimediaApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "AUD"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://harshrastogi.au/#harsh-rastogi",
+    "name": "Harsh Rastogi",
+    "url": "https://harshrastogi.au/"
+  },
+  "sameAs": [
+    "https://github.com/harshrastogii/hearsay"
+  ]
+}
+</script>
+</head>
+<body data-slug="hearsay">
+
+<a class="skip-link" href="#prose">Skip to the write-up</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="intro" id="intro" aria-hidden="true">
+  <span class="intro__name">Harsh Rastogi</span>
+</div>
+<div class="grain" data-grain aria-hidden="true"></div>
+<div class="curtain" data-curtain aria-hidden="true"></div>
+
+<!-- PARTIAL:nav -->
+<nav class="nav" aria-label="Primary">
+  <div class="nav__header">
+    <div class="nav__logo">
+      <a class="nav__name" href="/" data-wordmark="Harsh Rastogi">Harsh Rastogi</a>
+    </div>
+    <button class="nav__caret" type="button" aria-expanded="false" aria-controls="nav-menu"
+            aria-label="Open menu" data-nav-toggle>
+      <span class="nav__caret-label">Menu</span>
+      <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
+        <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="nav__menu">
+    <ul class="nav__links">
+      <li><a href="/#work" data-roll>Work</a></li>
+      <li><a href="/#approach" data-roll>Approach</a></li>
+      <li><a href="/articles" data-roll>Writing</a></li>
+      <li><a href="/about" data-roll>About</a></li>
+    </ul>
+  </div>
+  <div class="nav__actions">
+    <a class="btn nav__cta" href="mailto:contact@harshrastogi.au">Email <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+  <div class="nav__drawer" id="nav-menu">
+    <ul class="nav__drawer-links">
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#approach">Approach</a></li>
+      <li><a href="/articles">Writing</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="mailto:contact@harshrastogi.au">Email</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /PARTIAL:nav -->
+
+<main>
+  <div class="container">
+
+    <!-- header, facts, cover: phones show the cover before the facts -->
+    <div class="project-top">
+    <header class="article-head">
+      <a class="article-back" href="/#hearsay">&larr; All work</a>
+      <p class="article-meta"><span>APP·01</span></p>
+      <h1 class="article-title">Hearsay</h1>
+      <p class="article-dek">A free, open-source desktop app that turns recordings into transcripts with any of eight speech-to-text services, using your own API key.</p>
+      <div class="project-actions">
+        <a class="btn btn--solid btn--lg" href="#install">Download <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--ghost btn--lg" href="https://github.com/harshrastogii/hearsay" target="_blank" rel="noopener">Code on GitHub <span class="btn__arrow" aria-hidden="true">&nearr;</span></a>
+      </div>
+    </header>
+
+    <dl class="project-facts">
+        <div><dt>Status</dt><dd><span class="pill is-live">Free download</span></dd></div>
+        <div><dt>Runs on</dt><dd>macOS, Windows, Linux</dd></div>
+        <div><dt>Built with</dt><dd>Tauri 2 &middot; Rust &middot; React &middot; TypeScript &middot; Tailwind CSS</dd></div>
+    </dl>
+
+    <figure class="project-cover">
+      <div class="project-cover__frame">
+      <picture>
+        <img src="/assets/projects/hearsay.webp" alt="Hearsay showing a transcribed call: its length, speakers and word count, a chart of who spoke when, and each speaker's share of the talking" width="2560" height="1440" decoding="async" />
+      </picture>
+      </div>
+      <figcaption class="project-cover__caption">Hearsay 0.1.1 with a sample recording, December 2026.</figcaption>
+    </figure>
+
+    </div>
+
+    <div class="reading">
+      <article class="prose" id="prose">
+<h2>Why I built it</h2>
+<p>Every speech-to-text service has its own website, its own settings and its own output format. Finding the one that suits a recording means setting up several accounts and learning several dashboards.</p>
+<p>Hearsay started as a small web page on my Mac that only worked with Deepgram. I rebuilt it as a desktop app that puts eight services behind one screen, so the settings, the transcript and the exports look the same whichever one does the work.</p>
+<p>It works with Deepgram, Speechmatics, AssemblyAI, Gladia, ElevenLabs, Groq, Azure and Google Cloud.</p>
+<h2>What it does</h2>
+<ul>
+<li><strong>Shows who spoke, and when.</strong> A chart of the whole recording, each speaker&#39;s share of the talking, and a transcript you can search and play back word by word. Groq is the exception: it doesn&#39;t label speakers.</li>
+<li><strong>Checks your key before you rely on it.</strong> A five-second test clip goes to the service and comes back transcribed, so a wrong key or region shows up before a long upload does.</li>
+<li><strong>Offers only the settings each service has.</strong> Language and custom words work everywhere. Models, regions and speaker counts appear where the service supports them, with a warning about combinations it won&#39;t accept.</li>
+<li><strong>Exports what you need.</strong> Plain text, text with speakers, timestamped text, SRT and VTT subtitles, and JSON.</li>
+<li><strong>Doesn&#39;t charge you twice.</strong> Every transcript is saved on your computer. The same file with the same settings opens from there instead of being sent again.</li>
+<li><strong>Handles long recordings.</strong> Where a service limits size or length, Hearsay splits the audio, sends the parts and joins the results back together. This needs ffmpeg installed.</li>
+</ul>
+<p>The app is free. The services aren&#39;t always: you use your own API key and pay the service directly for what you transcribe.</p>
+<h2 id="install">Install</h2>
+
+<table>
+<thead>
+<tr>
+<th>Your computer</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mac with Apple silicon (M1 or later)</td>
+<td><a href="https://github.com/harshrastogii/hearsay/releases/latest/download/Hearsay_mac_aarch64.dmg">Hearsay for Apple silicon (.dmg)</a></td>
+</tr>
+<tr>
+<td>Mac with an Intel processor</td>
+<td><a href="https://github.com/harshrastogii/hearsay/releases/latest/download/Hearsay_mac_x64.dmg">Hearsay for Intel Macs (.dmg)</a></td>
+</tr>
+<tr>
+<td>Windows 10 or 11</td>
+<td><a href="https://github.com/harshrastogii/hearsay/releases/latest/download/Hearsay_windows_x64-setup.exe">Hearsay for Windows (.exe)</a></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><a href="https://github.com/harshrastogii/hearsay/releases/latest/download/Hearsay_linux_x64.AppImage">AppImage</a>, <a href="https://github.com/harshrastogii/hearsay/releases/latest/download/Hearsay_linux_x64.deb">.deb</a> or <a href="https://github.com/harshrastogii/hearsay/releases/latest/download/Hearsay_linux_x64.rpm">.rpm</a> (ARM versions are <a href="https://github.com/harshrastogii/hearsay/releases/latest">on GitHub</a>)</td>
+</tr>
+</tbody></table>
+<p><strong>You may see a warning the first time you open it.</strong> Apple and Microsoft haven&#39;t verified Hearsay yet, so your computer may say it can&#39;t check the app. You only have to allow it once:</p>
+<ul>
+<li><strong>Mac:</strong> open System Settings, then Privacy &amp; Security, scroll down and click Open Anyway.</li>
+<li><strong>Windows:</strong> click More info, then Run anyway.</li>
+</ul>
+<p>On a Mac with Homebrew, this command installs it without the warning:</p>
+<pre><code class="language-bash">brew install --cask harshrastogii/tap/hearsay
+</code></pre>
+<p>After that, Hearsay checks for new versions itself and offers to install them.</p>
+<h2>What happens to your recordings</h2>
+<p>There is no Hearsay account and no Hearsay server. A recording leaves your computer only when you press Transcribe, and goes only to the service you chose.</p>
+<p>API keys are kept in the system&#39;s own key store: Keychain on a Mac, Credential Manager on Windows, the keyring on Linux. The part of the app you see never receives a saved key, only a masked hint of it. There are no analytics. The one request Hearsay makes for itself is the check for a new version.</p>
+<h2>How it&#39;s built</h2>
+<p>Hearsay is a Tauri app: a Rust program that talks to the services, with an interface in React. The Mac download is about 4 MB.</p>
+<p>Each service is one file, an adapter that lists its settings, sends the audio the way that service expects, and turns the answer into one shared transcript format. The charts, playback, history and exports only ever read that format, so adding a ninth service is usually one new file.</p>
+<p>The code is on GitHub under the MIT licence.</p>
+<h2>What&#39;s next</h2>
+<p>Getting the app verified by Apple and Microsoft, so the first-open warning goes away. After that: comparing two services on the same recording, and transcribing on the computer itself with Whisper.</p>
+
+      </article>
+
+      <aside class="toc" id="toc" aria-label="On this page">
+        <p class="toc__label">On this page</p>
+        <ul id="toc-list"></ul>
+      </aside>
+    </div>
+
+    <section class="section section--flush" aria-label="More work">
+      <p class="section-label">More work</p>
+      <div class="index">
+        <a class="index__row" href="/projects/avian-observatory">
+          <span class="index__num">NT·04</span>
+          <span class="index__name">Avian Observatory <span class="pill">Research</span></span>
+          <span class="index__note">Pointed at Territory audio, BirdNET confidently answers Bicknell's Thrush, a bird of the north-eastern US. A model for 449 local species is right 80.6% of the time on 537 recordings from 2026, against 65.7% for BirdNET.</span>
+          <span class="index__go">Read &rarr;</span>
+        </a>
+
+        <a class="index__row" href="/projects/gradaroo">
+          <span class="index__num">ML·05</span>
+          <span class="index__name">Gradaroo <span class="pill is-live">Live</span></span>
+          <span class="index__note">An AI career platform for Australian students and graduates: live jobs from job boards and employers' own careers pages, who hires from each of 40 universities, resume and cover-letter tools, local events, and Roo, a voice assistant.</span>
+          <span class="index__go">Read &rarr;</span>
+        </a>
+
+        <a class="index__row" href="/projects/conflux">
+          <span class="index__num">NT·06</span>
+          <span class="index__name">Conflux <span class="pill">Research</span></span>
+          <span class="index__note">Weather and sea, checked together every three hours: BOM stations across the Territory and AIMS sensors off Darwin, with five detectors and a language model that reads each alarm.</span>
+          <span class="index__go">Read &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__cta display h2" data-reveal-lines>Got Territory data that isn't doing anything yet?</p>
+    <a class="btn btn--solid btn--lg" href="mailto:contact@harshrastogi.au" data-reveal>Email me <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+
+    <!-- PARTIAL:footer link-href="/" link-label="Home" -->
+    <p class="footer__wordmark" aria-hidden="true" data-wordmark="Harsh Rastogi"></p>
+    <p class="footer__tagline">Environmental data science — satellite Earth observation, spatial machine learning and ecological monitoring — from Darwin, Northern Territory.</p>
+
+    <div class="footer__links">
+      <a class="footer__link" href="mailto:contact@harshrastogi.au">contact@harshrastogi.au</a>
+      <a class="footer__link" href="https://www.linkedin.com/in/harshrastogii/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="footer__link" href="https://github.com/harshrastogii" target="_blank" rel="noopener">GitHub</a>
+      <a class="footer__link" href="/">Home</a>
+      <a class="footer__link" href="/subscribe">Subscribe</a>
+    </div>
+
+    <div class="footer__legal">
+      <span>&copy; 2026 Harsh Rastogi. Built and deployed from Darwin.</span>
+      <span>12.4637&deg;S, 130.8444&deg;E</span>
+    </div>
+    <!-- /PARTIAL:footer -->
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="/assets/app.js?v=3ab76541" defer></script>
+<script src="/assets/article-page.js?v=870a72bf" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
+
+</body>
+</html>

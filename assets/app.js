@@ -693,7 +693,7 @@
 
 
   /* ==========================================================================
-     14. PROJECT FILTERS — narrow the featured films and the index by topic
+     14. PROJECT FILTERS — narrow the films, apps and index by topic
 
      The buttons and every card's data-topics are written by the build. The
      choice is kept in the address (?topic=ml), so a filtered list can be
@@ -703,9 +703,9 @@
     var bar = document.querySelector("[data-work-filters]");
     if (!bar) return;
     var buttons = [].slice.call(bar.querySelectorAll("[data-topic]"));
-    var items = [].slice.call(document.querySelectorAll("#work [data-topics], #index [data-topics]"));
+    var items = [].slice.call(document.querySelectorAll("#work [data-topics], #apps [data-topics], #index [data-topics]"));
     var list = document.querySelector("#work .work__list");
-    var index = document.getElementById("index");
+    var groups = [document.getElementById("apps"), document.getElementById("index")];
     var status = document.querySelector("[data-work-status]");
     var labels = {};
     buttons.forEach(function (b) { labels[b.getAttribute("data-topic")] = b.firstChild.textContent; });
@@ -723,7 +723,7 @@
       });
       // a group with nothing left in it goes too, heading and all
       if (list) list.hidden = !list.querySelector("[data-topics]:not([hidden])");
-      if (index) index.hidden = !index.querySelector("[data-topics]:not([hidden])");
+      groups.forEach(function (g) { if (g) g.hidden = !g.querySelector("[data-topics]:not([hidden])"); });
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-topic") === topic)); });
       if (status) status.textContent = topic ? shown + " of " + items.length + " projects: " + labels[topic] : "All " + items.length + " projects";
       return topic;

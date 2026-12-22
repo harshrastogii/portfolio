@@ -58,8 +58,9 @@ code: NT·04                  # required, as on the homepage row
 pill: Live                   # status label
 live: true                   # green pill
 context: PRT565              # optional: the unit or competition it was made for
-topics: [ml, spatial]       # homepage filters: ml, spatial, ecology, weather, civic, web
+topics: [ml, spatial]       # homepage filters: ml, spatial, ecology, weather, civic, web, app
 built_with: [Python, LSTM]
+runs_on: macOS, Windows, Linux   # only for an app people install
 links:
   - { label: "Open PYRANTIS", href: "https://…" }      # first is the main button
   - { label: "Code on GitHub", href: "https://…" }
@@ -73,6 +74,7 @@ cover: { src: "/assets/x-cover.webp", compact: "/assets/x-4x3-cover.webp", alt: 
 ```
 
 A new project also needs its row on the homepage, linking to `/projects/<slug>`.
+An app people install gets a card in the homepage's Apps section (`#apps`) instead.
 
 ### Frontmatter
 - `title`, `dek`, `date` — required

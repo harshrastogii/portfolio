@@ -721,6 +721,41 @@ a { color: inherit; text-decoration: none; }
   .work-item__reveal span { display: inline; transform: none; transition: none; }
 }
 
+/* ---- apps: one wide card each ---------------------------------------
+   Words on the left, the app's own window on the right, running off the
+   card's right and bottom edges so it reads as a window and not a picture. */
+.app-card {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--surface-3); border-radius: var(--radius-xl);
+}
+.app-card + .app-card { margin-top: var(--space-8); }
+.app-card__body { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: var(--space-12); }
+.app-card__icon { width: 64px; height: 64px; margin-bottom: var(--space-6); }
+.app-card__name { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: var(--weight-medium); letter-spacing: var(--tracking-snug); line-height: var(--leading-snug); color: var(--text-12); }
+.app-card__name a { color: inherit; text-decoration: none; transition: color var(--duration-base) var(--ease-out-expo); }
+.app-card__name a:hover { color: var(--accent); }
+.app-card__text { margin-top: var(--space-4); line-height: var(--leading-normal); color: var(--text-10); }
+.app-card__facts { text-wrap: balance; margin-top: var(--space-4); font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--text-9); }
+.app-card__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.app-card__shot { display: block; position: relative; min-height: 460px; margin-top: var(--space-12); overflow: hidden; border-top-left-radius: var(--radius-md); }
+.app-card__shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform var(--duration-slow) var(--ease-in-out); transform-origin: left top; }
+@media (hover: hover) and (pointer: fine) {
+  .app-card__shot:hover img { transform: scale(1.03); }
+}
+@media (max-width: 900px) {
+  .app-card { grid-template-columns: 1fr; }
+  .app-card__body { padding: var(--space-8) var(--space-8) 0; }
+  .app-card__shot { min-height: 0; aspect-ratio: 16 / 10; margin: var(--space-8) 0 0 var(--space-8); }
+}
+@media (max-width: 560px) {
+  .app-card { border-radius: var(--radius-lg); }
+  .app-card__body { padding: var(--space-6) var(--space-6) 0; }
+  .app-card__icon { width: 52px; height: 52px; margin-bottom: var(--space-5); }
+  .app-card__shot { aspect-ratio: 1520 / 986; margin: var(--space-6) 0 0 var(--space-6); }
+}
+
 /* ---- the index of everything else --------------------------------- */
 .index { border-top: 1px solid var(--surface-3); }
 .index__row {
@@ -779,7 +814,7 @@ a { color: inherit; text-decoration: none; }
    not match is taken out of the flow, so what is left closes up. */
 .work-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: calc(var(--space-5) - var(--space-10)) 0 var(--space-12); }
 .work-filters .lib-filter { white-space: nowrap; }
-.work-item[hidden], .index__row[hidden], .work__list[hidden], #index[hidden] { display: none; }
+.work-item[hidden], .index__row[hidden], .work__list[hidden], .app-card[hidden], #apps[hidden], #index[hidden] { display: none; }
 .is-filtered-in { animation: filtered-in var(--duration-slow, .5s) var(--ease-out-expo) both; }
 @keyframes filtered-in { from { opacity: 0; transform: translateY(10px); } }
 @media (max-width: 560px) {

@@ -52,7 +52,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
 <link rel="stylesheet" href="/assets/tokens.css?v=63a46c14" />
-<link rel="stylesheet" href="/assets/site.css?v=b62c3ca1" />
+<link rel="stylesheet" href="/assets/site.css?v=510d9429" />
 
 <script type="application/ld+json">
 {
@@ -197,14 +197,15 @@
 
       <!-- PROJECT-FILTERS:START -->
       <div class="work-filters" data-work-filters role="group" aria-label="Filter projects by topic" hidden>
-        <button type="button" class="lib-filter" data-topic="" aria-pressed="true">All<span class="count">15</span></button>
+        <button type="button" class="lib-filter" data-topic="" aria-pressed="true">All<span class="count">16</span></button>
         <button type="button" class="lib-filter" data-topic="ml" aria-pressed="false">Machine learning<span class="count">6</span></button>
         <button type="button" class="lib-filter" data-topic="spatial" aria-pressed="false">Satellite &amp; spatial<span class="count">6</span></button>
         <button type="button" class="lib-filter" data-topic="ecology" aria-pressed="false">Ecology &amp; conservation<span class="count">5</span></button>
         <button type="button" class="lib-filter" data-topic="weather" aria-pressed="false">Weather &amp; fire<span class="count">3</span></button>
         <button type="button" class="lib-filter" data-topic="civic" aria-pressed="false">Communities &amp; services<span class="count">7</span></button>
         <button type="button" class="lib-filter" data-topic="web" aria-pressed="false">Client websites<span class="count">1</span></button>
-        <button type="button" class="lib-filter" data-topic="live" aria-pressed="false">Live now<span class="count">9</span></button>
+        <button type="button" class="lib-filter" data-topic="app" aria-pressed="false">Apps<span class="count">1</span></button>
+        <button type="button" class="lib-filter" data-topic="live" aria-pressed="false">Live now<span class="count">10</span></button>
       </div>
       <!-- PROJECT-FILTERS:END -->
       <p class="sr-only" aria-live="polite" data-work-status></p>
@@ -311,6 +312,35 @@
             <h2 class="work-item__title">A coverage map shows a signal, not what it depends on<span class="work-item__reveal"><span>&mdash; 18 of 23 places on a radio chain rely on at least one relay with no other licensed path.</span></span></h2>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ APPS
+       Things people install, rather than read about. Each card's picture and
+       name open the write-up; Download goes to its install section, where the
+       first-open warning is explained beside the files. -->
+  <section class="section section--flush" id="apps" aria-label="Apps">
+    <div class="container">
+      <p class="section-label" data-reveal>Apps</p>
+
+      <div class="app-card" id="hearsay" data-topics="app live" data-reveal>
+        <div class="app-card__body">
+          <img class="app-card__icon" src="/assets/projects/hearsay-icon.webp" alt="" width="160" height="160" loading="lazy" decoding="async" />
+          <h2 class="app-card__name"><a href="/projects/hearsay">Hearsay</a></h2>
+          <p class="app-card__text">Turns recordings into transcripts that show who said what. Choose from eight speech-to-text services and use your own API key. Your recording goes only to the service you pick.</p>
+          <p class="app-card__facts">Free and open source &middot; Mac, Windows and Linux</p>
+          <div class="app-card__actions">
+            <a class="btn btn--solid" href="/projects/hearsay#install">Download <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn--ghost" href="https://github.com/harshrastogii/hearsay" target="_blank" rel="noopener">GitHub <span class="btn__arrow" aria-hidden="true">&nearr;</span></a>
+          </div>
+        </div>
+        <a class="app-card__shot" href="/projects/hearsay" data-cursor="View app" tabindex="-1" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 560px)" srcset="/assets/projects/hearsay-card-phone.webp" width="1520" height="986" />
+            <img src="/assets/projects/hearsay-card.webp" alt="" width="1760" height="1320" loading="lazy" decoding="async" />
+          </picture>
+        </a>
       </div>
     </div>
   </section>
@@ -561,7 +591,7 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
 <script src="/assets/articles-data.js?v=88bc08ad" defer></script>
 <script src="/assets/articles.js?v=799fb2ee" defer></script>
-<script src="/assets/app.js?v=5425784c" defer></script>
+<script src="/assets/app.js?v=3ab76541" defer></script>
 <script src="/assets/particle-text.js?v=5754c841" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 
