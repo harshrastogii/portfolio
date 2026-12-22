@@ -49,7 +49,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
 <link rel="stylesheet" href="/assets/tokens.css?v=94a8fbfe" />
-<link rel="stylesheet" href="/assets/site.css?v=d5b5e120" />
+<link rel="stylesheet" href="/assets/site.css?v=bc36004e" />
 
 <script type="application/ld+json">
 {
@@ -158,6 +158,37 @@
     </div>
   </section>
 
+  <!-- Harsh's own photos. In the bush photo everyone faces away from the
+       camera; the other two show only Harsh. Location data is stripped. -->
+  <section class="section section--ivory" aria-labelledby="about-photos">
+    <div class="container">
+      <h2 class="section-label" id="about-photos" data-reveal>Fieldwork, talks and teaching</h2>
+      <div class="about-photos">
+        <figure class="about-photo about-photo--tall" data-reveal>
+          <img src="/assets/about/ludmilla-walk-1200.webp" width="1200" height="1600" loading="lazy" decoding="async"
+               srcset="/assets/about/ludmilla-walk-640.webp 640w, /assets/about/ludmilla-walk-1200.webp 1200w"
+               sizes="(max-width: 700px) 92vw, 580px"
+               alt="Six people in hats, seen from behind, looking up at a tall tree with scorched leaves and dead vines in burnt bushland" />
+          <figcaption>Walking burnt bush near Ludmilla Creek, Darwin, September 2026</figcaption>
+        </figure>
+        <figure class="about-photo" data-reveal>
+          <img src="/assets/about/govhack-talk-1200.webp" width="1200" height="800" loading="lazy" decoding="async"
+               srcset="/assets/about/govhack-talk-640.webp 640w, /assets/about/govhack-talk-1200.webp 1200w"
+               sizes="(max-width: 700px) 92vw, 580px"
+               alt="Harsh Rastogi speaking into a microphone beside a large GovHack screen" />
+          <figcaption>Speaking at GovHack, Darwin Innovation Hub, August 2025</figcaption>
+        </figure>
+        <figure class="about-photo" data-reveal>
+          <img src="/assets/about/data-bytes-1200.webp" width="1200" height="800" loading="lazy" decoding="async"
+               srcset="/assets/about/data-bytes-640.webp 640w, /assets/about/data-bytes-1200.webp 1200w"
+               sizes="(max-width: 700px) 92vw, 580px"
+               alt="Harsh Rastogi at a lectern beside a screen that reads Data Bytes Workshop" />
+          <figcaption>Teaching a Data Bytes workshop at CDU, May 2025</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <div class="container cv">
 
     <!-- ========================================================= EXPERIENCE -->
@@ -171,28 +202,33 @@
           <p class="cv-item__org">Landcare NT, Darwin</p>
           <p class="cv-item__lede">A not-for-profit supporting 32 volunteer Landcare groups from Darwin and Palmerston to Alice Springs. Contract to June 2027.</p>
 
-          <p class="cv-item__sub">Boundary mapping for 32 groups</p>
-          <ul>
-            <li>Designed one data structure, naming system and attribute set for all 32 groups, held in a GDA2020 GeoPackage master, with a reproducible Python and GeoPandas pipeline that exports shapefiles, KMZ for Google Earth, GeoJSON for Firemapper and A3 draft maps.</li>
-            <li>Delivering the six-group pilot, including Alice Springs Landcare (8 areas built from 124 NT Government buffel grass records, 61.8 ha) and Friends of East Point, whose map the group has reviewed and accepted.</li>
-            <li>Work from official lot boundaries rather than traced imagery, reconciling group sketches, GPS files and weed records with landholders, volunteers and the Weed Management Branch.</li>
-          </ul>
-
-          <p class="cv-item__sub">Vegetation survey app</p>
-          <ul>
-            <li>Building the KoboToolbox form for a multi-year vegetation survey of around 380 plots across the Ludmilla, Rapid, Sandy and Mitchell Creek catchments, replacing paper datasheets.</li>
-            <li>Rebuilt it from the ecologists' field sheets, with offline use, type-to-search species lists, basal-area calculation, photo points and validation checks, and mapped every field to the NT Government Vegetation Site Database so records transfer directly.</li>
-          </ul>
-
-          <p class="cv-item__sub">Acoustic monitoring</p>
-          <ul>
-            <li>Field-tested Landcare NT's AudioMoth recorders, set the standard configuration across 16 devices, and am writing the volunteer guide. Presenting them at the Tools for Monitoring Wildlife Workshop in Palmerston in December 2026.</li>
-          </ul>
-
-          <p class="cv-item__sub">Handing it on</p>
-          <ul>
-            <li>Writing plain-language guides and training staff and volunteers, so the mapping and monitoring carry on after the contract ends.</li>
-          </ul>
+          <details class="cv-more" open>
+            <summary>Boundary mapping for 32 groups</summary>
+            <ul>
+              <li>Designed one data structure, naming system and attribute set for all 32 groups, held in a GDA2020 GeoPackage master, with a reproducible Python and GeoPandas pipeline that exports shapefiles, KMZ for Google Earth, GeoJSON for Firemapper and A3 draft maps.</li>
+              <li>Delivering the six-group pilot, including Alice Springs Landcare (8 areas built from 124 NT Government buffel grass records, 61.8 ha) and Friends of East Point, whose map the group has reviewed and accepted.</li>
+              <li>Work from official lot boundaries rather than traced imagery, reconciling group sketches, GPS files and weed records with landholders, volunteers and the Weed Management Branch.</li>
+            </ul>
+          </details>
+          <details class="cv-more">
+            <summary>Vegetation survey app</summary>
+            <ul>
+              <li>Building the KoboToolbox form for a multi-year vegetation survey of around 380 plots across the Ludmilla, Rapid, Sandy and Mitchell Creek catchments, replacing paper datasheets.</li>
+              <li>Rebuilt it from the ecologists' field sheets, with offline use, type-to-search species lists, basal-area calculation, photo points and validation checks, and mapped every field to the NT Government Vegetation Site Database so records transfer directly.</li>
+            </ul>
+          </details>
+          <details class="cv-more">
+            <summary>Acoustic monitoring</summary>
+            <ul>
+              <li>Field-tested Landcare NT's AudioMoth recorders, set the standard configuration across 16 devices, and am writing the volunteer guide. Presenting them at the Tools for Monitoring Wildlife Workshop in Palmerston in December 2026.</li>
+            </ul>
+          </details>
+          <details class="cv-more">
+            <summary>Handing it on</summary>
+            <ul>
+              <li>Writing plain-language guides and training staff and volunteers, so the mapping and monitoring carry on after the contract ends.</li>
+            </ul>
+          </details>
         </div>
       </article>
 
@@ -201,11 +237,14 @@
         <div class="cv-item__body">
           <h3 class="cv-item__role">Data and Operations Analyst <span>(industry placement)</span></h3>
           <p class="cv-item__org">Charles Darwin University, Faculty of Arts and Society</p>
-          <ul>
-            <li>Built a travel and finance analytics platform: a one-click Python pipeline pulls Snapforms API data and travel-agency finance records into Parquet (bronze, silver and gold layers) and feeds a Power BI dashboard with executive, travel and budget-versus-actual views across every department.</li>
-            <li>Designed an AI-assisted tool that turns plain-language requirements into enterprise-ready Snapforms, backed by a PostgreSQL quality-assurance engine.</li>
-            <li>Migrated workforce data across multiple HR exports with a record-matching method that held up despite inconsistent naming and duplicates, producing an audit-ready report.</li>
-          </ul>
+          <p class="cv-item__lede">Built a travel and finance analytics platform: a one-click Python pipeline pulls Snapforms API data and travel-agency finance records into Parquet (bronze, silver and gold layers) and feeds a Power BI dashboard with executive, travel and budget-versus-actual views across every department.</p>
+          <details class="cv-more">
+            <summary>More about this placement</summary>
+            <ul>
+              <li>Designed an AI-assisted tool that turns plain-language requirements into enterprise-ready Snapforms, backed by a PostgreSQL quality-assurance engine.</li>
+              <li>Migrated workforce data across multiple HR exports with a record-matching method that held up despite inconsistent naming and duplicates, producing an audit-ready report.</li>
+            </ul>
+          </details>
         </div>
       </article>
 
@@ -245,12 +284,15 @@
           <h3 class="cv-item__role">Financial Data Analyst</h3>
           <p class="cv-item__org">WNS Global Services, Gurugram, India</p>
           <p class="cv-item__note">Official designation: Associate – Operations, promoted to Senior Associate – Operations in April 2024.</p>
-          <ul>
-            <li>Analysed and reconciled payment data in SQL for Payoneer's Global Payment Transfer process: 100,000 to over 1,000,000 transactions a day that automatic matching could not clear, matched across source systems, bank data and ledgers.</li>
-            <li>Traced 100 to 200 unidentified suspense-account transactions a day, cross-checking global bank portals, including Citibank branches in several countries, and decoding inconsistent transaction references so each item could be cleared.</li>
-            <li>Monitored payment flows, balances and exceptions, found the root causes of discrepancies, and built Power BI reports and dashboards for management and business reviews.</li>
-            <li>Designed quality-control checks that reduced processing errors, coordinated the daily workflow of a 15-member team and trained new members. Tools: SQL, Power BI, Power Query, Excel, Kyriba and Trintech Cadency.</li>
-          </ul>
+          <p class="cv-item__lede">Analysed and reconciled payment data in SQL for Payoneer's Global Payment Transfer process: 100,000 to over 1,000,000 transactions a day that automatic matching could not clear, matched across source systems, bank data and ledgers.</p>
+          <details class="cv-more">
+            <summary>More about this job</summary>
+            <ul>
+              <li>Traced 100 to 200 unidentified suspense-account transactions a day, cross-checking global bank portals, including Citibank branches in several countries, and decoding inconsistent transaction references so each item could be cleared.</li>
+              <li>Monitored payment flows, balances and exceptions, found the root causes of discrepancies, and built Power BI reports and dashboards for management and business reviews.</li>
+              <li>Designed quality-control checks that reduced processing errors, coordinated the daily workflow of a 15-member team and trained new members. Tools: SQL, Power BI, Power Query, Excel, Kyriba and Trintech Cadency.</li>
+            </ul>
+          </details>
         </div>
       </article>
     </section>
@@ -307,6 +349,11 @@
         </div>
       </article>
     </section>
+
+  </div>
+
+  <div class="section--ivory">
+  <div class="container cv">
 
     <!-- ================================================ TALKS AND WORKSHOPS -->
     <!-- Add the AudioMoth session (Tools for Monitoring Wildlife Workshop,
@@ -365,7 +412,9 @@
         </div>
       </article>
 
-      <article class="cv-item" data-reveal>
+      <details class="cv-more cv-more--list">
+        <summary>Four earlier roles at Charles Darwin University</summary>
+      <article class="cv-item">
         <p class="cv-item__when">Feb – Jun 2026</p>
         <div class="cv-item__body">
           <h3 class="cv-item__role">Student Representative, Learning and Teaching Committee</h3>
@@ -374,7 +423,7 @@
         </div>
       </article>
 
-      <article class="cv-item" data-reveal>
+      <article class="cv-item">
         <p class="cv-item__when">Feb 2025 – Oct 2026</p>
         <div class="cv-item__body">
           <h3 class="cv-item__role">Student Representative, Your Voice Student Network</h3>
@@ -383,7 +432,7 @@
         </div>
       </article>
 
-      <article class="cv-item" data-reveal>
+      <article class="cv-item">
         <p class="cv-item__when">Feb 2025 – Jun 2026</p>
         <div class="cv-item__body">
           <h3 class="cv-item__role">Event Coordinator, Vice President, then Secretary</h3>
@@ -392,7 +441,7 @@
         </div>
       </article>
 
-      <article class="cv-item" data-reveal>
+      <article class="cv-item">
         <p class="cv-item__when">Jul – Nov 2025</p>
         <div class="cv-item__body">
           <h3 class="cv-item__role">Senior Buddy Mentor</h3>
@@ -400,6 +449,7 @@
           <p class="cv-item__lede">Mentored international and new students through their move to university life in Australia, with academic, cultural and wellbeing support.</p>
         </div>
       </article>
+      </details>
     </section>
 
     <!-- ========================================================= RECOGNITION -->
@@ -420,6 +470,11 @@
         </div>
       </article>
     </section>
+
+  </div>
+  </div>
+
+  <div class="container cv">
 
     <!-- ======================================================== CAPABILITIES -->
     <section class="cv__block" aria-labelledby="cv-skills">
