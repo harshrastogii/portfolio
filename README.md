@@ -44,9 +44,9 @@ update on their own. The URL is `/articles/my-slug` — `cleanUrls` in
 
 Every project has a page at `/projects/<slug>`, written in
 `projects/posts/<slug>.md` and rendered through
-`projects/_project.template.html`. The homepage rows and featured films link to
-these pages, and the build fails if the homepage links to one that doesn't
-exist.
+`projects/_project.template.html`. The rows on `/projects` and the homepage's
+featured films link to these pages, and the build fails if one links to a page
+that doesn't exist, or a project has no row.
 
 ```markdown
 ---
@@ -54,11 +54,12 @@ title: PYRANTIS
 seo_title: "PYRANTIS: classifying and forecasting Northern Territory fire seasons"
 dek: One or two sentences: the finding, shown under the title and in search results.
 order: 2                     # position in the list; "More work" follows this order
-code: NT·04                  # required, as on the homepage row
+code: NT·04                  # required, as on its row
 pill: Live                   # status label
 live: true                   # green pill
 context: PRT565              # optional: the unit or competition it was made for
-topics: [ml, spatial]       # homepage filters: ml, spatial, ecology, weather, civic, web, app
+topics: [ml, spatial]       # filters on /projects: ml, spatial, ecology, weather, civic, web
+kind: app                   # only for an app people install: listed on /apps, needs no topics
 built_with: [Python, LSTM]
 runs_on: macOS, Windows, Linux   # only for an app people install
 links:
@@ -73,8 +74,12 @@ cover: { src: "/assets/x-cover.webp", compact: "/assets/x-4x3-cover.webp", alt: 
 …
 ```
 
-A new project also needs its row on the homepage, linking to `/projects/<slug>`.
-An app people install gets a card in the homepage's Apps section (`#apps`) instead.
+A new project also needs its row in `projects/index.html`, linking to
+`/projects/<slug>`. An app people install gets a card in `apps.html` instead.
+
+The homepage shows only the three films and a few rows. To change which rows,
+edit the slugs on the `<!-- PROJECT-ROWS:START … -->` marker in `index.html`;
+the build copies the rows from `projects/index.html`.
 
 ### Frontmatter
 - `title`, `dek`, `date` — required
@@ -92,9 +97,9 @@ An app people install gets a card in the homepage's Apps section (`#apps`) inste
 2. renders every `articles/posts/*.md` through `articles/_article.template.html`
 3. regenerates `assets/articles-data.js` (the array the front end reads)
 4. renders every `projects/posts/*.md` through `projects/_project.template.html`
-5. stamps each project's topics on its homepage card or row (`data-topics`, plus
-   `live` for a live tool) and writes the filter buttons, with counts, between the
-   `<!-- PROJECT-FILTERS:… -->` markers in `index.html`
+5. stamps each project's topics on its row in `projects/index.html` (`data-topics`,
+   plus `live` for a live tool), writes the filter buttons, with counts, between the
+   `<!-- PROJECT-FILTERS:… -->` markers there, and copies the homepage's short list
 6. writes `sitemap.xml` and `feed.xml` (the RSS feed: every article, full text, newest first;
    people are sent to `/subscribe`, which explains it and links to Feedly and Inoreader)
 7. stamps every `assets/*.css|js` reference in every page with `?v=<content hash>`,
@@ -105,8 +110,8 @@ It is idempotent — running it twice produces identical files.
 
 **Do not hand-edit** `assets/articles-data.js`, `sitemap.xml`, `feed.xml`, the generated
 `articles/<slug>.html` and `projects/<slug>.html` files, the `?v=` stamps, or anything between
-`<!-- PARTIAL:… -->` or `<!-- PROJECT-FILTERS:… -->` markers, or `data-topics` on a
-project that has a page.
+`<!-- PARTIAL:… -->`, `<!-- PROJECT-FILTERS:… -->` or `<!-- PROJECT-ROWS:… -->`
+markers, or `data-topics`.
 
 ### The shared nav and footer
 
@@ -128,7 +133,7 @@ to action above the shared part.
 
 ## Link previews
 
-Every project, article, the About page and the writing library has its own
+Every project and article, and the About, Projects, Apps and Writing pages, has its own
 1200x630 card in `assets/og/`, which LinkedIn, X, Slack and WhatsApp show when
 the page is shared. The homepage keeps `assets/og-card.jpg`.
 
@@ -149,6 +154,8 @@ in `scripts/fonts/` (kept out of git; it prints where to download them).
 
 ```
 index.html                     home
+projects/index.html            every project, with the topic filters
+apps.html                      apps people install
 articles/index.html            the library
 articles/_article.template.html  the page every post is rendered into
 articles/posts/*.md            the posts themselves

@@ -448,7 +448,7 @@ a { color: inherit; text-decoration: none; }
     max-height: 0;
     transition: max-height var(--duration-base) var(--ease-in-out);
   }
-  .nav.is-open .nav__drawer { max-height: 320px; }
+  .nav.is-open .nav__drawer { max-height: 400px; }
   .nav__drawer-links { list-style: none; padding: var(--space-4) 0; }
   .nav__drawer-links a {
     display: block;
@@ -778,6 +778,9 @@ a { color: inherit; text-decoration: none; }
 .index__note { font-size: var(--text-sm); color: var(--text-9); line-height: var(--leading-normal); }
 /* a one-line version of the note, shown on phones only */
 .index__brief { display: none; }
+/* the homepage's short list has the one line at every size */
+.index--short .index__brief { display: block; font-size: var(--text-sm); color: var(--text-9); line-height: var(--leading-normal); }
+.index__all { margin-top: var(--space-10); }
 .index__go {
   font-family: var(--font-mono); font-size: var(--text-xs);
   letter-spacing: var(--tracking-wider); text-transform: uppercase;
@@ -796,25 +799,25 @@ a { color: inherit; text-decoration: none; }
 .pill.is-live { color: var(--green-8); border-color: var(--green-4); background: var(--green-1); }
 @media (max-width: 900px) {
   .index__row { grid-template-columns: 44px 1fr auto; }
-  .index__note { grid-column: 2 / -1; }
+  .index__note, .index--short .index__brief { grid-column: 2 / -1; }
+  .index__row > .index__go { grid-row: 1; grid-column: 3; }
 }
 @media (max-width: 560px) {
   .index__row { grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-4); }
   .index__row { padding-block: var(--space-6); }
   .index__num { grid-column: 1 / -1; }
-  .index__note, .index__brief { grid-column: 1 / -1; }
+  .index__note, .index__brief, .index--short .index__brief { grid-column: 1 / -1; }
   .index__brief { display: block; font-size: var(--text-sm); color: var(--text-9); line-height: var(--leading-normal); }
   .index__brief + .index__note { display: none; }
   /* "Read" sits beside the name instead of taking a line of its own */
   .index__row > .index__go { grid-row: 2; grid-column: 2; }
 }
 
-/* Project filters: the library's tag buttons, above Selected work. They
-   filter the featured films and the index together; a card or row that does
-   not match is taken out of the flow, so what is left closes up. */
-.work-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: calc(var(--space-5) - var(--space-10)) 0 var(--space-12); }
+/* Project filters: the library's tag buttons, above the list on /projects. A
+   row that does not match is taken out of the flow, so what is left closes up. */
+.work-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-10); }
 .work-filters .lib-filter { white-space: nowrap; }
-.work-item[hidden], .index__row[hidden], .work__list[hidden], .app-card[hidden], #apps[hidden], #index[hidden] { display: none; }
+.index__row[hidden] { display: none; }
 .is-filtered-in { animation: filtered-in var(--duration-slow, .5s) var(--ease-out-expo) both; }
 @keyframes filtered-in { from { opacity: 0; transform: translateY(10px); } }
 @media (max-width: 560px) {
@@ -1176,7 +1179,7 @@ a { color: inherit; text-decoration: none; }
 .prose pre { font-family: var(--font-mono); font-size: var(--text-sm); background: var(--surface-2); border: 1px solid var(--surface-3); padding: var(--space-6); border-radius: var(--radius-md); overflow-x: auto; line-height: var(--leading-normal); }
 .prose pre code { background: none; padding: 0; color: var(--text-11); }
 .prose hr { border: 0; border-top: 1px solid var(--surface-3); margin-block: var(--space-12); }
-.prose img { border-radius: var(--radius-md); }
+.prose img { height: auto; border-radius: var(--radius-md); }
 
 /* Results tables in project write-ups. A table can be wider than a phone, so
    it scrolls sideways inside its own box rather than pushing the page wide. */

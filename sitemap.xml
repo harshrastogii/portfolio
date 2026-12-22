@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://harshrastogi.au/</loc></url>
   <url><loc>https://harshrastogi.au/about</loc></url>
+  <url><loc>https://harshrastogi.au/projects</loc></url>
+  <url><loc>https://harshrastogi.au/apps</loc></url>
   <url><loc>https://harshrastogi.au/articles</loc><lastmod>2026-06-23</lastmod></url>
   <url><loc>https://harshrastogi.au/articles/ai-wont-build-your-startup</loc><lastmod>2026-06-23</lastmod></url>
   <url><loc>https://harshrastogi.au/articles/one-person-startup</loc><lastmod>2026-01-24</lastmod></url>
@@ -9,7 +11,6 @@
   <url><loc>https://harshrastogi.au/projects/reachnt</loc></url>
   <url><loc>https://harshrastogi.au/projects/pyrantis</loc></url>
   <url><loc>https://harshrastogi.au/projects/underlink</loc></url>
-  <url><loc>https://harshrastogi.au/projects/hearsay</loc></url>
   <url><loc>https://harshrastogi.au/projects/avian-observatory</loc></url>
   <url><loc>https://harshrastogi.au/projects/gradaroo</loc></url>
   <url><loc>https://harshrastogi.au/projects/conflux</loc></url>
@@ -22,4 +23,6 @@
   <url><loc>https://harshrastogi.au/projects/armawatch</loc></url>
   <url><loc>https://harshrastogi.au/projects/keynest</loc></url>
   <url><loc>https://harshrastogi.au/projects/charities-analytics</loc></url>
+  <url><loc>https://harshrastogi.au/projects/saymoth</loc></url>
+  <url><loc>https://harshrastogi.au/projects/velic</loc></url>
 </urlset>

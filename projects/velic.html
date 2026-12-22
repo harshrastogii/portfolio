@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Velic: a free video and music player for Mac, Windows and Linux — Harsh Rastogi</title>
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2"/>
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=2"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2"/>
+<link rel="manifest" href="/site.webmanifest?v=2"/>
+<link rel="alternate" type="application/rss+xml" title="Harsh Rastogi · Writing" href="https://harshrastogi.au/feed.xml" />
+
+<meta name="description" content="A free, open-source video and music player with a library, subtitles, an equalizer and casting. Written in Rust, with an interface designed by JUXTOPPOSED." />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="theme-color" content="#101112" />
+<meta name="color-scheme" content="dark" />
+
+<meta property="og:title" content="Velic: a free video and music player for Mac, Windows and Linux" />
+<meta property="og:description" content="A free, open-source video and music player with a library, subtitles, an equalizer and casting. Written in Rust, with an interface designed by JUXTOPPOSED." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://harshrastogi.au/projects/velic" />
+<meta property="og:locale" content="en_AU" />
+<meta property="og:image" content="https://harshrastogi.au/assets/og/project-velic-d650fb2f.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Velic — A free, open-source video and music player with a library, subtitles, an equalizer and casting. Written in Rust, with an interface designed by JUXTOPPOSED." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://harshrastogi.au/projects/velic" />
+
+<script>
+/* Reveal styles are gated behind html.js so the page reads fine with
+   scripting off. That leaves one failure mode: the class is set, then the
+   scripts fail to load or throw, and the gated content stays hidden. The
+   timer below removes the gate if the app never reports that it booted, so
+   the worst case is a page without animation rather than a blank one. */
+(function () {
+  var el = document.documentElement;
+  el.classList.add('js');
+  setTimeout(function () {
+    if (!el.hasAttribute('data-booted')) el.classList.remove('js');
+  }, 4000);
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="/assets/tokens.css?v=63a46c14" />
+<link rel="stylesheet" href="/assets/site.css?v=20ea68c2" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Velic",
+  "headline": "Velic: a free video and music player for Mac, Windows and Linux",
+  "description": "A free, open-source video and music player with a library, subtitles, an equalizer and casting. Written in Rust, with an interface designed by JUXTOPPOSED.",
+  "url": "https://harshrastogi.au/projects/velic",
+  "mainEntityOfPage": "https://harshrastogi.au/projects/velic",
+  "keywords": "Rust, egui, ffmpeg",
+  "operatingSystem": "macOS, Windows, Linux",
+  "applicationCategory": "MultimediaApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "AUD"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://harshrastogi.au/#harsh-rastogi",
+    "name": "Harsh Rastogi",
+    "url": "https://harshrastogi.au/"
+  },
+  "sameAs": [
+    "https://github.com/harshrastogii/velic"
+  ]
+}
+</script>
+</head>
+<body data-slug="velic">
+
+<a class="skip-link" href="#prose">Skip to the write-up</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="intro" id="intro" aria-hidden="true">
+  <span class="intro__name">Harsh Rastogi</span>
+</div>
+<div class="grain" data-grain aria-hidden="true"></div>
+<div class="curtain" data-curtain aria-hidden="true"></div>
+
+<!-- PARTIAL:nav -->
+<nav class="nav" aria-label="Primary">
+  <div class="nav__header">
+    <div class="nav__logo">
+      <a class="nav__name" href="/" data-wordmark="Harsh Rastogi">Harsh Rastogi</a>
+    </div>
+    <button class="nav__caret" type="button" aria-expanded="false" aria-controls="nav-menu"
+            aria-label="Open menu" data-nav-toggle>
+      <span class="nav__caret-label">Menu</span>
+      <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
+        <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="nav__menu">
+    <ul class="nav__links">
+      <li><a href="/#work" data-roll>Work</a></li>
+      <li><a href="/#approach" data-roll>Approach</a></li>
+      <li><a href="/apps" data-roll>Apps</a></li>
+      <li><a href="/articles" data-roll>Writing</a></li>
+      <li><a href="/about" data-roll>About</a></li>
+    </ul>
+  </div>
+  <div class="nav__actions">
+    <a class="btn nav__cta" href="mailto:contact@harshrastogi.au">Email <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+  <div class="nav__drawer" id="nav-menu">
+    <ul class="nav__drawer-links">
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#approach">Approach</a></li>
+      <li><a href="/apps">Apps</a></li>
+      <li><a href="/articles">Writing</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="mailto:contact@harshrastogi.au">Email</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /PARTIAL:nav -->
+
+<main>
+  <div class="container">
+
+    <!-- header, facts, cover: phones show the cover before the facts -->
+    <div class="project-top">
+    <header class="article-head">
+      <a class="article-back" href="/apps">&larr; All apps</a>
+      <p class="article-meta"><span>APP·02</span></p>
+      <h1 class="article-title">Velic</h1>
+      <p class="article-dek">A free, open-source video and music player with a library, subtitles, an equalizer and casting. Written in Rust, with an interface designed by JUXTOPPOSED.</p>
+      <div class="project-actions">
+        <a class="btn btn--solid btn--lg" href="#install">Download <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--ghost btn--lg" href="https://github.com/harshrastogii/velic" target="_blank" rel="noopener">Code on GitHub <span class="btn__arrow" aria-hidden="true">&nearr;</span></a>
+      </div>
+    </header>
+
+    <dl class="project-facts">
+        <div><dt>Status</dt><dd><span class="pill is-live">Free download</span></dd></div>
+        <div><dt>Runs on</dt><dd>macOS, Windows, Linux</dd></div>
+        <div><dt>Built with</dt><dd>Rust &middot; egui &middot; ffmpeg</dd></div>
+    </dl>
+
+    <figure class="project-cover">
+      <div class="project-cover__frame">
+      <picture>
+        <img src="/assets/projects/velic.webp" alt="Velic's video library: six videos with their covers and lengths, and a sidebar for music, network, playlists and recent files" width="2560" height="1440" decoding="async" />
+      </picture>
+      </div>
+      <figcaption class="project-cover__caption">Velic 0.1.0 with made-up sample videos, December 2026. Interface design by JUXTOPPOSED.</figcaption>
+    </figure>
+
+    </div>
+
+    <div class="reading">
+      <article class="prose" id="prose">
+<h2>Where it came from</h2>
+<p>JUXTOPPOSED published <a href="https://www.figma.com/community/file/1691465999134370980/vlc-redesign">VLC Redesign</a>, a design for what VLC could look like today. It was a set of pictures in Figma, not something you could run.</p>
+<p>I built it into a working player. The code is new, written in Rust. I also drew the screens the design didn&#39;t have, and gave the app its own name and logo.</p>
+<h2>What it does</h2>
+<ul>
+<li><strong>Plays almost anything.</strong> Video and music files, discs, network streams, cameras, microphones and your own screen.</li>
+<li><strong>Keeps a library.</strong> Point it at your folders and it sorts them into videos, artists, albums and genres, with covers, favourites, playlists and a list of what you haven&#39;t finished.</li>
+<li><strong>Gives you control while you watch.</strong> Subtitles in the common formats, audio and subtitle sync, bookmarks, a loop between two points, speeds from 0.25× to 2×, frame by frame, and playing in reverse.</li>
+<li><strong>Adjusts sound and picture.</strong> An equalizer, a compressor, spatial sound and visualizers. Colour, crop, rotate, sharpen and deinterlace.</li>
+<li><strong>Sends video elsewhere.</strong> Convert a file, stream it over your network, cast it to a DLNA TV, or control Velic from your phone&#39;s browser.</li>
+<li><strong>Fits how you use it.</strong> Move the buttons on the player bar, change any shortcut, and pick a light or dark theme and an accent colour.</li>
+</ul>
+<img src="/assets/projects/velic-player.webp" alt="Velic's player: a list of videos on the left, a video open on the right, and the timeline, volume and buttons along the bottom" width="1920" height="1140" loading="lazy" decoding="async">
+
+<p>It comes in nine languages: English, German, Spanish, French, Italian, Japanese, Portuguese, Russian and Chinese.</p>
+<h2 id="install">Install</h2>
+
+<table>
+<thead>
+<tr>
+<th>Your computer</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mac with Apple silicon (M1 or later)</td>
+<td><a href="https://github.com/harshrastogii/velic/releases/latest/download/Velic_mac_aarch64.dmg">Velic for Apple silicon (.dmg)</a></td>
+</tr>
+<tr>
+<td>Mac with an Intel processor</td>
+<td><a href="https://github.com/harshrastogii/velic/releases/latest/download/Velic_mac_x64.dmg">Velic for Intel Macs (.dmg)</a></td>
+</tr>
+<tr>
+<td>Windows 10 or 11</td>
+<td><a href="https://github.com/harshrastogii/velic/releases/latest/download/Velic_windows_x64-setup.exe">Velic for Windows (.exe)</a></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><a href="https://github.com/harshrastogii/velic/releases/latest/download/Velic_linux_x64.AppImage">AppImage</a>, <a href="https://github.com/harshrastogii/velic/releases/latest/download/Velic_linux_x64.deb">.deb</a> or <a href="https://github.com/harshrastogii/velic/releases/latest/download/Velic_linux_x64.rpm">.rpm</a> (ARM versions are <a href="https://github.com/harshrastogii/velic/releases/latest">on GitHub</a>)</td>
+</tr>
+</tbody></table>
+<p>Macs need macOS 11 or newer. Linux needs a 2022 or later system, such as Ubuntu 22.04 or Fedora 36.</p>
+<p><strong>You may see a warning the first time you open it.</strong> Apple and Microsoft haven&#39;t verified Velic yet, so your computer may say it can&#39;t check the app. You only have to allow it once:</p>
+<ul>
+<li><strong>Mac:</strong> close the warning, open System Settings, then Privacy &amp; Security, scroll down and click Open Anyway.</li>
+<li><strong>Windows:</strong> click More info, then Run anyway.</li>
+</ul>
+<p>On a Mac with Homebrew, you can install it with one command:</p>
+<pre><code class="language-bash">brew install --cask harshrastogii/tap/velic
+</code></pre>
+<p>After that, Velic checks for new versions itself and offers to install them. That check is the only request it makes on its own when it opens, and you can turn it off in Settings.</p>
+<h2>How it&#39;s built</h2>
+<p>Velic is a Rust program, with its interface drawn in egui. It brings its own copy of ffmpeg to read and convert files, which is why the download is 60 to 95 MB and why there is nothing else to install.</p>
+<p>Every update is checked against a signing key built into the app before it is installed.</p>
+<h2>What doesn&#39;t work yet</h2>
+<p>This is the first release, and some things are missing:</p>
+<ul>
+<li>Copy-protected discs don&#39;t open, and disc menus don&#39;t show. Discs play title by title.</li>
+<li>Casting reaches DLNA TVs and speakers, not Chromecast or AirPlay.</li>
+<li>The keyboard&#39;s media keys don&#39;t control it yet.</li>
+<li>Screen readers can&#39;t read the window yet.</li>
+<li>Some extras are on the Mac only: the menu-bar icon, &quot;now playing&quot; notifications, and playing a video as the desktop background.</li>
+</ul>
+<h2>Credits</h2>
+<p>The interface is based on <a href="https://www.figma.com/community/file/1691465999134370980/vlc-redesign">VLC Redesign by JUXTOPPOSED</a>, including its icons, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> with changes. JUXTOPPOSED hasn&#39;t endorsed Velic.</p>
+<p>Velic isn&#39;t made or endorsed by VideoLAN, the makers of VLC, and contains none of VLC&#39;s code. Its own code is on GitHub under the GNU GPL 3.0.</p>
+
+      </article>
+
+      <aside class="toc" id="toc" aria-label="On this page">
+        <p class="toc__label">On this page</p>
+        <ul id="toc-list"></ul>
+      </aside>
+    </div>
+
+    <section class="section section--flush" aria-label="More work">
+      <p class="section-label">More work</p>
+      <div class="index">
+        <a class="index__row" href="/projects/saymoth">
+          <span class="index__num">APP·01</span>
+          <span class="index__name">Saymoth <span class="pill is-live">Free download</span></span>
+          <span class="index__note">A free, open-source desktop app that turns recordings into transcripts with any of eight speech-to-text services, using your own API key.</span>
+          <span class="index__go">Read &rarr;</span>
+        </a>
+
+        <a class="index__row" href="/projects/reachnt">
+          <span class="index__num">ML·01</span>
+          <span class="index__name">ReachNT <span class="pill is-live">Live</span></span>
+          <span class="index__note">Remote repairs ranked by need, with neighbouring communities sharing one trip. Across a synthetic year, 9 in 10 urgent remote repairs were fixed within 3 days instead of 62.</span>
+          <span class="index__go">Read &rarr;</span>
+        </a>
+
+        <a class="index__row" href="/projects/pyrantis">
+          <span class="index__num">NT·02</span>
+          <span class="index__name">PYRANTIS <span class="pill is-live">Live</span></span>
+          <span class="index__note">Every 5 km of the Territory classified by when it burns, 2000 to 2025, and a forecast for 2026: 51% expected to burn, most of it after July.</span>
+          <span class="index__go">Read &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__cta display h2" data-reveal-lines>Got Territory data that isn't doing anything yet?</p>
+    <a class="btn btn--solid btn--lg" href="mailto:contact@harshrastogi.au" data-reveal>Email me <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+
+    <!-- PARTIAL:footer link-href="/" link-label="Home" -->
+    <p class="footer__wordmark" aria-hidden="true" data-wordmark="Harsh Rastogi"></p>
+    <p class="footer__tagline">Environmental data science — satellite Earth observation, spatial machine learning and ecological monitoring — from Darwin, Northern Territory.</p>
+
+    <div class="footer__links">
+      <a class="footer__link" href="mailto:contact@harshrastogi.au">contact@harshrastogi.au</a>
+      <a class="footer__link" href="https://www.linkedin.com/in/harshrastogii/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="footer__link" href="https://github.com/harshrastogii" target="_blank" rel="noopener">GitHub</a>
+      <a class="footer__link" href="/">Home</a>
+      <a class="footer__link" href="/subscribe">Subscribe</a>
+    </div>
+
+    <div class="footer__legal">
+      <span>&copy; 2026 Harsh Rastogi. Built and deployed from Darwin.</span>
+      <span>12.4637&deg;S, 130.8444&deg;E</span>
+    </div>
+    <!-- /PARTIAL:footer -->
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="/assets/app.js?v=3d52929d" defer></script>
+<script src="/assets/article-page.js?v=870a72bf" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
+
+</body>
+</html>

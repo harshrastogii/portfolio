@@ -693,9 +693,9 @@
 
 
   /* ==========================================================================
-     14. PROJECT FILTERS — narrow the films, apps and index by topic
+     14. PROJECT FILTERS — narrow the list on /projects by topic
 
-     The buttons and every card's data-topics are written by the build. The
+     The buttons and every row's data-topics are written by the build. The
      choice is kept in the address (?topic=ml), so a filtered list can be
      shared, and coming back from a project page finds it still filtered.
   ========================================================================== */
@@ -703,9 +703,7 @@
     var bar = document.querySelector("[data-work-filters]");
     if (!bar) return;
     var buttons = [].slice.call(bar.querySelectorAll("[data-topic]"));
-    var items = [].slice.call(document.querySelectorAll("#work [data-topics], #apps [data-topics], #index [data-topics]"));
-    var list = document.querySelector("#work .work__list");
-    var groups = [document.getElementById("apps"), document.getElementById("index")];
+    var items = [].slice.call(document.querySelectorAll("[data-project-list] [data-topics]"));
     var status = document.querySelector("[data-work-status]");
     var labels = {};
     buttons.forEach(function (b) { labels[b.getAttribute("data-topic")] = b.firstChild.textContent; });
@@ -721,9 +719,6 @@
         el.classList.remove("is-filtered-in");
         if (match && animate && !was) { void el.offsetWidth; el.classList.add("is-filtered-in"); }
       });
-      // a group with nothing left in it goes too, heading and all
-      if (list) list.hidden = !list.querySelector("[data-topics]:not([hidden])");
-      groups.forEach(function (g) { if (g) g.hidden = !g.querySelector("[data-topics]:not([hidden])"); });
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-topic") === topic)); });
       if (status) status.textContent = topic ? shown + " of " + items.length + " projects: " + labels[topic] : "All " + items.length + " projects";
       return topic;
@@ -734,7 +729,7 @@
     }
 
     var topic = apply(current(), false);
-    // arriving at /#gradaroo with a filter that hides it would land nowhere
+    // arriving at /projects#gradaroo with a filter that hides it would land nowhere
     var hash = window.location.hash;
     if (topic && hash.length > 1) {
       var target = null;

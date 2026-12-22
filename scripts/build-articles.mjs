@@ -93,6 +93,8 @@ const PROJECT_TEMPLATE = join(PROJECTS_DIR, "_project.template.html");
 const PARTIAL_PAGES = [
   join(ROOT, "index.html"),
   join(ROOT, "about.html"),
+  join(ROOT, "apps.html"),
+  join(ROOT, "projects", "index.html"),
   join(ROOT, "404.html"),
   join(ROOT, "subscribe.html"),
   join(ROOT, "articles", "index.html"),
@@ -147,6 +149,10 @@ if (existsSync(PROJECT_POSTS)) {
   projects.sort((a, b) => a.data.order - b.data.order);
 }
 const projectBySlug = new Map(projects.map((p) => [p.slug, p]));
+// apps have a write-up like any project, but are listed on /apps instead
+const isApp = (p) => p.data.kind === "app";
+const work = projects.filter((p) => !isApp(p));
+const apps = projects.filter(isApp);
 
 const pill = (d) => `<span class="pill${d.live ? " is-live" : ""}">${esc(d.pill)}</span>`;
 const projectRow = (q) =>
@@ -194,7 +200,7 @@ for (const file of files) {
     if (!projectBySlug.has(s)) throw new Error(`${file}: projects lists "${s}", which has no projects/posts/${s}.md`);
     return projectBySlug.get(s);
   });
-  const related = (picks.length ? picks : projects.slice(0, 3)).map(projectRow).join("\n\n");
+  const related = (picks.length ? picks : work.slice(0, 3)).map(projectRow).join("\n\n");
 
   const og = ogCard(`article-${slug}`, { kicker: `Writing · ${longDate(toISODate(data.date))}`, title: data.title, dek: data.dek });
 
@@ -232,8 +238,9 @@ console.log(`\nBuilt ${articles.length} article(s) -> assets/articles-data.js`);
 
    Every project gets its own page, written in projects/posts/<slug>.md and
    rendered through projects/_project.template.html to projects/<slug>.html
-   (served at /projects/<slug>). The homepage stays hand-written; it links to
-   these pages, and the build fails if it links to one that does not exist.
+   (served at /projects/<slug>). The lists that link to them are hand-written:
+   projects/index.html for projects, apps.html for apps. The build fails if one
+   links to a page that does not exist, or leaves one out.
 
    Frontmatter:
      title, dek, order, code       name, one-line summary, position in the list, "NT·04"
@@ -245,7 +252,8 @@ console.log(`\nBuilt ${articles.length} article(s) -> assets/articles-data.js`);
      links                         list of {label, href}; the first is the main button
      note                          a line shown where the buttons would be
      cover                         {src, compact, alt} for the featured films' posters
-     topics                        list: ml, spatial, ecology, weather, civic, web, app (the homepage filters)
+     topics                        list: ml, spatial, ecology, weather, civic, web (the filters on /projects)
+     kind                          "app" for something people install: listed on /apps, needs no topics
 
    Where a figure needs its source kept beside it, put a YAML comment in the
    frontmatter: comments are read by people, not shipped.
@@ -263,7 +271,7 @@ if (projects.length) {
   const ptpl = readFileSync(PROJECT_TEMPLATE, "utf8");
   const external = (href) => /^https?:\/\//.test(href);
 
-  projects.forEach((p, i) => {
+  projects.forEach((p) => {
     const d = p.data;
     const canonical = `${SITE}/projects/${p.slug}`;
 
@@ -306,10 +314,13 @@ if (projects.length) {
     }
 
     // the next three projects in list order, wrapping round, so every page
-    // leads on to more work and every project is linked from three others
-    const more = [1, 2, 3].map((k) => projects[(i + k) % projects.length]).map(projectRow).join("\n\n");
+    // leads on to more work and every project is linked from three others.
+    // An app leads on to the other apps, then the first projects.
+    const at = work.indexOf(p);
+    const next = isApp(p) ? [...apps.filter((q) => q !== p), ...work].slice(0, 3) : [1, 2, 3].map((k) => work[(at + k) % work.length]);
+    const more = next.map(projectRow).join("\n\n");
 
-    const og = ogCard(`project-${p.slug}`, { kicker: d.code ? `Project · ${d.code}` : "Selected work", title: d.title, dek: d.dek });
+    const og = ogCard(`project-${p.slug}`, { kicker: `${isApp(p) ? "App" : "Project"} · ${d.code}`, title: d.title, dek: d.dek });
 
     const jsonld = {
       "@context": "https://schema.org",
@@ -331,6 +342,8 @@ if (projects.length) {
 
     const page = fill(ptpl, {
       SLUG: esc(p.slug),
+      BACK: isApp(p) ? "/apps" : `/projects#${p.slug}`,
+      BACK_LABEL: isApp(p) ? "All apps" : "All projects",
       TITLE: esc(d.title),
       SEO_TITLE: esc(d.seo_title || d.title),
       DEK: esc(d.dek),
@@ -350,27 +363,31 @@ if (projects.length) {
   });
   console.log(`Built ${projects.length} project page(s)`);
 
-  // every /projects/<slug> the homepage links to must exist
-  const home = readFileSync(join(ROOT, "index.html"), "utf8");
-  const known = new Set(projects.map((p) => p.slug));
-  for (const [, slug] of home.matchAll(/href="\/projects\/([\w-]+)"/g)) {
-    if (!known.has(slug)) throw new Error(`index.html links to /projects/${slug}, which has no projects/posts/${slug}.md`);
+  // every /projects/<slug> a hand-written page links to must exist
+  for (const file of ["index.html", "about.html", "apps.html", "projects/index.html"]) {
+    for (const [, slug] of readFileSync(join(ROOT, file), "utf8").matchAll(/href="\/projects\/([\w-]+)/g)) {
+      if (!projectBySlug.has(slug)) throw new Error(`${file} links to /projects/${slug}, which has no projects/posts/${slug}.md`);
+    }
   }
-  // and every project page's "All work" link returns to /#<slug>, so the
-  // homepage needs that anchor, or the link drops the visitor at the top
-  for (const slug of known) {
-    if (!home.includes(`id="${slug}"`)) throw new Error(`projects/${slug}: its back link goes to /#${slug}, but index.html has no element with id="${slug}"`);
+  // and every page needs its row or card. A project's "All projects" link
+  // returns to /projects#<slug>, so without the row it lands at the top
+  for (const [file, list] of [["projects/index.html", work], ["apps.html", apps]]) {
+    const html = readFileSync(join(ROOT, file), "utf8");
+    for (const p of list) if (!html.includes(`id="${p.slug}"`)) throw new Error(`${file} has no element with id="${p.slug}" for projects/posts/${p.slug}.md`);
   }
 }
 
 /* ---------------------------------------------------------------------------
-   Project filters on the homepage.
+   The project list on /projects, and the short one on the homepage.
 
    Each project names its topics in frontmatter (topics: [ml, spatial]); a live
-   tool also counts as "live". The build stamps them on the project's homepage
-   card or row as data-topics, and writes the filter buttons, with counts,
-   between the PROJECT-FILTERS markers. A row with no project page (Student
-   Central) carries a hand-written data-topics, and is counted the same way.
+   tool also counts as "live". The build stamps them on the project's row in
+   projects/index.html as data-topics, and writes the filter buttons, with
+   counts, between the PROJECT-FILTERS markers.
+
+   The homepage shows a few of those rows. Its PROJECT-ROWS marker names them,
+   and the build copies each one across with its one-line version of the text,
+   so a row is only ever written once.
 --------------------------------------------------------------------------- */
 const TOPICS = [
   ["ml", "Machine learning"],
@@ -379,24 +396,21 @@ const TOPICS = [
   ["weather", "Weather & fire"],
   ["civic", "Communities & services"],
   ["web", "Client websites"],
-  ["app", "Apps"],
   ["live", "Live now"],
 ];
 {
-  const HOME = join(ROOT, "index.html");
+  const LIST = join(PROJECTS_DIR, "index.html");
   const known = new Set(TOPICS.map(([k]) => k));
-  let home = readFileSync(HOME, "utf8");
-  for (const p of projects) {
+  let list = readFileSync(LIST, "utf8");
+  for (const p of work) {
     const topics = [...(p.data.topics || [])];
     if (!topics.length) throw new Error(`projects/posts/${p.slug}.md: add topics: [...] (one or more of ${[...known].filter((k) => k !== "live").join(", ")})`);
     for (const t of topics) if (!known.has(t) || t === "live") throw new Error(`projects/posts/${p.slug}.md: unknown topic "${t}"`);
     if (p.data.live) topics.push("live");
-    const tag = new RegExp(`<(?:a|div)\\b[^>]*\\bid="${p.slug}"[^>]*>`);
-    if (!tag.test(home)) continue;   // the back-link check above already reports a missing anchor
-    home = home.replace(tag, (open) =>
+    list = list.replace(new RegExp(`<a\\b[^>]*\\bid="${p.slug}"[^>]*>`), (open) =>
       open.replace(/\s+data-topics="[^"]*"/, "").replace(`id="${p.slug}"`, `id="${p.slug}" data-topics="${topics.join(" ")}"`));
   }
-  const all = [...home.matchAll(/data-topics="([^"]*)"/g)].map((m) => m[1].split(" "));
+  const all = [...list.matchAll(/data-topics="([^"]*)"/g)].map((m) => m[1].split(" "));
   const button = (key, label, n, on) =>
     `        <button type="button" class="lib-filter" data-topic="${key}" aria-pressed="${on}">${label}<span class="count">${n}</span></button>`;
   const bar =
@@ -404,16 +418,35 @@ const TOPICS = [
     `      <div class="work-filters" data-work-filters role="group" aria-label="Filter projects by topic" hidden>\n` +
     [button("", "All", all.length, true), ...TOPICS.map(([k, label]) => button(k, esc(label), all.filter((t) => t.includes(k)).length, false))].join("\n") +
     `\n      </div>\n      <!-- PROJECT-FILTERS:END -->`;
-  if (!home.includes("<!-- PROJECT-FILTERS:START -->")) throw new Error("index.html: no <!-- PROJECT-FILTERS:START --> marker");
-  home = home.replace(/<!-- PROJECT-FILTERS:START -->[\s\S]*?<!-- PROJECT-FILTERS:END -->/, () => bar);
-  if (home !== readFileSync(HOME, "utf8")) writeFileSync(HOME, home);
+  if (!list.includes("<!-- PROJECT-FILTERS:START -->")) throw new Error("projects/index.html: no <!-- PROJECT-FILTERS:START --> marker");
+  list = list.replace(/<!-- PROJECT-FILTERS:START -->[\s\S]*?<!-- PROJECT-FILTERS:END -->/, () => bar);
+  if (list !== readFileSync(LIST, "utf8")) writeFileSync(LIST, list);
   console.log(`Project filters: ${all.length} projects across ${TOPICS.length} topics`);
+
+  const HOME = join(ROOT, "index.html");
+  const home = readFileSync(HOME, "utf8");
+  const marker = /(<!-- PROJECT-ROWS:START ([\w -]+?) -->\n)[\s\S]*?([ \t]*<!-- PROJECT-ROWS:END -->)/;
+  if (!marker.test(home)) throw new Error("index.html: no <!-- PROJECT-ROWS:START slug slug --> marker");
+  const next = home.replace(marker, (whole, open, slugs, close) => {
+    const rows = slugs.trim().split(/\s+/).map((slug) => {
+      const row = list.match(new RegExp(`[ \\t]*<a\\b[^>]*\\bid="${slug}"[\\s\\S]*?</a>`));
+      if (!row) throw new Error(`index.html: PROJECT-ROWS names "${slug}", which has no row in projects/index.html`);
+      return row[0].replace(/\s+id="[^"]*"/, "").replace(/\s+data-topics="[^"]*"/, "").replace(/\n[ \t]*<span class="index__note">.*<\/span>/, "");
+    });
+    return open +
+      `      <div class="index index--short" data-reveal>\n${rows.join("\n\n")}\n      </div>\n` +
+      `      <a class="btn btn--ghost btn--lg index__all" href="/projects" data-reveal>All ${all.length} projects <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>\n` +
+      close;
+  });
+  if (next !== home) writeFileSync(HOME, next);
 }
 
-// cards for the hand-written pages that have their own: About and the library
+// cards for the hand-written pages that have their own
 for (const [file, name, card, alt] of [
   [join(ROOT, "about.html"), "about", { kicker: "About", title: "Harsh Rastogi", dek: "Data scientist in Darwin: satellite Earth observation, spatial machine learning and ecological monitoring on Northern Territory data.", portrait: "/assets/harsh-rastogi-portrait.webp" }, "About Harsh Rastogi"],
   [join(ROOT, "articles", "index.html"), "writing", { kicker: "Writing", title: "Writing on data, the Territory and machine learning", dek: "Essays by Harsh Rastogi, a data scientist in Darwin." }, "Writing by Harsh Rastogi"],
+  [join(PROJECTS_DIR, "index.html"), "projects", { kicker: "Projects", title: "All my projects", dek: "Research, live tools and client work by Harsh Rastogi, a data scientist in Darwin. Most of it is built on Northern Territory data." }, "Projects by Harsh Rastogi"],
+  [join(ROOT, "apps.html"), "apps", { kicker: "Apps", title: "Apps I build on the side", dek: "Desktop software Harsh Rastogi makes alongside the data work. Free to download, with the code on GitHub." }, "Apps by Harsh Rastogi"],
 ]) {
   if (!existsSync(file)) continue;
   const og = ogCard(name, card);
@@ -441,9 +474,11 @@ const latestDate = articles[0]?.date;
 const urls = [
   { loc: `${SITE}/` },
   { loc: `${SITE}/about` },
+  { loc: `${SITE}/projects` },
+  { loc: `${SITE}/apps` },
   { loc: `${SITE}/articles`, lastmod: latestDate },
   ...articles.map((a) => ({ loc: `${SITE}/articles/${a.slug}`, lastmod: a.date })),
-  ...projects.map((p) => ({ loc: `${SITE}/projects/${p.slug}` })),
+  ...[...work, ...apps].map((p) => ({ loc: `${SITE}/projects/${p.slug}` })),
 ];
 const sm =
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -519,6 +554,8 @@ for (const file of readdirSync(ASSET_DIR)) {
 const pages = [
   join(ROOT, "index.html"),
   join(ROOT, "about.html"),
+  join(ROOT, "apps.html"),
+  join(ROOT, "projects", "index.html"),
   join(ROOT, "404.html"),
   join(ROOT, "subscribe.html"),
   join(ROOT, "articles", "index.html"),

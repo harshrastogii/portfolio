@@ -7,6 +7,12 @@
     "portrait": "/assets/harsh-rastogi-portrait.webp"
   },
   {
+    "file": "apps-92eb216c.jpg",
+    "kicker": "Apps",
+    "title": "Apps I build on the side",
+    "dek": "Desktop software Harsh Rastogi makes alongside the data work. Free to download, with the code on GitHub."
+  },
+  {
     "file": "article-ai-wont-build-your-startup-e8114663.jpg",
     "kicker": "Writing · 23 June 2026",
     "title": "AI Will Not Build Your Startup For You",
@@ -73,12 +79,6 @@
     "dek": "An AI career platform for Australian students and graduates: live jobs from job boards and employers' own careers pages, who hires from each of 40 universities, resume and cover-letter tools, local events, and Roo, a voice assistant."
   },
   {
-    "file": "project-hearsay-0875544e.jpg",
-    "kicker": "Project · APP·01",
-    "title": "Hearsay",
-    "dek": "A free, open-source desktop app that turns recordings into transcripts with any of eight speech-to-text services, using your own API key."
-  },
-  {
     "file": "project-keynest-0fee6922.jpg",
     "kicker": "Project · WEB·14",
     "title": "KeyNest",
@@ -109,6 +109,12 @@
     "dek": "The Territory's real road problem is seasonal access, not congestion: 78% of traffic sits in Darwin, and 66% of the year's closures begin in the wet."
   },
   {
+    "file": "project-saymoth-7d7bd6de.jpg",
+    "kicker": "App · APP·01",
+    "title": "Saymoth",
+    "dek": "A free, open-source desktop app that turns recordings into transcripts with any of eight speech-to-text services, using your own API key."
+  },
+  {
     "file": "project-terraiq-52af3133.jpg",
     "kicker": "Project · NT·08",
     "title": "TerraIQ",
@@ -119,6 +125,18 @@
     "kicker": "Project · CIV·03",
     "title": "Underlink",
     "dek": "A coverage map shows a signal, not what it depends on. 18 of 23 places on a radio chain rely on at least one relay with no other licensed path."
+  },
+  {
+    "file": "project-velic-d650fb2f.jpg",
+    "kicker": "App · APP·02",
+    "title": "Velic",
+    "dek": "A free, open-source video and music player with a library, subtitles, an equalizer and casting. Written in Rust, with an interface designed by JUXTOPPOSED."
+  },
+  {
+    "file": "projects-b401e249.jpg",
+    "kicker": "Projects",
+    "title": "All my projects",
+    "dek": "Research, live tools and client work by Harsh Rastogi, a data scientist in Darwin. Most of it is built on Northern Territory data."
   },
   {
     "file": "writing-8f18a985.jpg",
