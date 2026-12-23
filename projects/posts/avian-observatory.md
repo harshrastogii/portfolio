@@ -7,6 +7,7 @@ code: NT·04
 topics: [ml, ecology]
 pill: Research
 context: "PRT840 IT thesis · Master of Data Science"
+award: "Runner-up, Research Competition (Individual), CDU IT Code Fair 2026"
 built_with: [Python, Perch 2.0, FastAPI, Next.js, PostgreSQL]
 links:
   - { label: "Open Avian Observatory", href: "https://avianobservatory.vercel.app/" }

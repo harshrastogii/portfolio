@@ -247,6 +247,7 @@ console.log(`\nBuilt ${articles.length} article(s) -> assets/articles-data.js`);
      pill, live                    status label, and whether it is a live tool
      seo_title                     a descriptive <title>; defaults to title
      context                       what it was made for (a unit, a competition)
+     award                         optional; a prize it won, shown beside the facts
      built_with                    list, shown under "Built with"
      runs_on                       for an app people install: "macOS, Windows, Linux"
      links                         list of {label, href}; the first is the main button
@@ -293,6 +294,7 @@ if (projects.length) {
 
     const facts = [["Status", pill(d)]];
     if (d.context) facts.push(["Made for", esc(d.context)]);
+    if (d.award) facts.push(["Award", esc(d.award)]);
     if (d.runs_on) facts.push(["Runs on", esc(d.runs_on)]);
     if (d.built_with?.length) facts.push(["Built with", d.built_with.map(esc).join(" &middot; ")]);
     const factsHtml = facts.map(([k, v]) => `        <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n");

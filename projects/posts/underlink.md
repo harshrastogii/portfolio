@@ -8,6 +8,7 @@ topics: [spatial, civic]
 pill: Live
 live: true
 context: "CDU IT Code Fair 2026 · Team of two"
+award: "Runner-up, Data Innovation Challenge"
 built_with: [Python, NetworkX, ACMA licence register, Static web app]
 links:
   - { label: "Open Underlink", href: "https://underlink-nt.vercel.app/" }
