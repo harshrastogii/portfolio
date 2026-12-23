@@ -728,10 +728,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ---- apps: one wide card each ---------------------------------------
-   Words on the left, the app's own window on the right, running off the
-   card's right and bottom edges so it reads as a window and not a picture.
-   Once the card stacks (tablets and phones) the picture is the whole window,
-   uncropped, with the same space on every side. */
+   Words on the left, the app's whole window on the right, never cropped.
+   On tablets and phones the window goes under the words. */
 .app-card {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   overflow: hidden;
@@ -747,16 +745,16 @@ a { color: inherit; text-decoration: none; }
 .app-card__text { margin-top: var(--space-4); line-height: var(--leading-normal); color: var(--text-10); }
 .app-card__facts { text-wrap: balance; margin-top: var(--space-4); font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--text-9); }
 .app-card__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
-.app-card__shot { display: block; position: relative; min-height: 460px; margin-top: var(--space-12); overflow: hidden; border-top-left-radius: var(--radius-md); }
-.app-card__shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform var(--duration-slow) var(--ease-in-out); transform-origin: left top; }
+.app-card__shot { display: block; align-self: center; margin: var(--space-8) var(--space-8) var(--space-8) 0; overflow: hidden; border: 1px solid var(--surface-3); border-radius: var(--radius-md); }
+.app-card__shot img { display: block; width: 100%; height: auto; }
 @media (hover: hover) and (pointer: fine) {
-  .app-card__shot:hover img { transform: scale(1.03); }
+  .app-card__shot { transition: border-color var(--duration-base) var(--ease-out-expo); }
+  .app-card__shot:hover { border-color: var(--text-8); }
 }
 @media (max-width: 900px) {
   .app-card { grid-template-columns: 1fr; }
   .app-card__body { padding: var(--space-8) var(--space-8) 0; }
-  .app-card__shot { min-height: 0; margin: var(--space-8); border: 1px solid var(--surface-3); border-radius: var(--radius-md); }
-  .app-card__shot img { position: static; display: block; height: auto; }
+  .app-card__shot { margin: var(--space-8); }
 }
 @media (max-width: 560px) {
   .app-card { border-radius: var(--radius-lg); }
