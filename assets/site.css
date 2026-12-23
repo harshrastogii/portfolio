@@ -729,7 +729,9 @@ a { color: inherit; text-decoration: none; }
 
 /* ---- apps: one wide card each ---------------------------------------
    Words on the left, the app's own window on the right, running off the
-   card's right and bottom edges so it reads as a window and not a picture. */
+   card's right and bottom edges so it reads as a window and not a picture.
+   Once the card stacks (tablets and phones) the picture is the whole window,
+   uncropped, with the same space on every side. */
 .app-card {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   overflow: hidden;
@@ -753,13 +755,14 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 900px) {
   .app-card { grid-template-columns: 1fr; }
   .app-card__body { padding: var(--space-8) var(--space-8) 0; }
-  .app-card__shot { min-height: 0; aspect-ratio: 16 / 10; margin: var(--space-8) 0 0 var(--space-8); }
+  .app-card__shot { min-height: 0; margin: var(--space-8); border: 1px solid var(--surface-3); border-radius: var(--radius-md); }
+  .app-card__shot img { position: static; display: block; height: auto; }
 }
 @media (max-width: 560px) {
   .app-card { border-radius: var(--radius-lg); }
   .app-card__body { padding: var(--space-6) var(--space-6) 0; }
   .app-card__icon { width: 52px; height: 52px; margin-bottom: var(--space-5); }
-  .app-card__shot { aspect-ratio: 1520 / 986; margin: var(--space-6) 0 0 var(--space-6); }
+  .app-card__shot { margin: var(--space-6) var(--space-3) var(--space-3); border-radius: var(--radius-sm); }
 }
 
 /* ---- the index of everything else --------------------------------- */
