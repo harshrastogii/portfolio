@@ -530,13 +530,6 @@ a { color: inherit; text-decoration: none; }
    word reads as dissolving into dots rather than being swapped for them. */
 .particle-word__source { display: inline-block; transition: opacity .45s ease-out; }
 .particle-word.is-live .particle-word__source { opacity: 0; }
-/* Once the dots have drawn the word they hand it back to the real type, and
-   take over again only while a pointer or finger is on it. The way out is
-   quick, so the letters are gone before the dots have moved far. */
-.particle-word.has-settled .particle-word__source { transition-duration: .12s; }
-.particle-word.is-solid .particle-word__source { opacity: 1; transition-duration: .3s; }
-.particle-word__canvas { transition: opacity .12s ease-out; }
-.particle-word.is-solid .particle-word__canvas { opacity: 0; transition: opacity .3s ease-out .2s; }
 /* Particles scatter well outside the glyph box. The clip that drove the
    entrance animation has done its job by the time the canvas takes over, so
    it is opened to stop it shearing the field. */

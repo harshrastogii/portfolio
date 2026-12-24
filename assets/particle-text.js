@@ -1,8 +1,7 @@
 /* ============================================================================
    PARTICLE-TEXT.JS
-   One word in a heading is drawn by a field of dots, which then settle into
-   the real, solid letters. Put a cursor or a finger on the word and it breaks
-   up again, flees, springs back and settles.
+   One word in a heading becomes a field of dots that drift continuously, flee
+   the cursor, and spring back.
 
    The real text stays in the DOM the whole time — it is what screen readers
    announce, what search engines index, and what renders if this script never
@@ -22,10 +21,8 @@
    - Sampling is a strict 2px grid, not a jittered one. The dots are wider
      than the grid pitch, so they fuse into strokes and fray at the edges on
      their own. Jittering the sample points instead produces mush.
-   - Every dot oscillates on its own frequency and phase while the field is
-     awake. It used to go on forever, but that left the most important word
-     in the headline the hardest one to read, so `calm` now fades the drift
-     and the depth scatter out and the real text takes over.
+   - Every dot oscillates forever on its own frequency and phase. Without it
+     the word sits dead on the page between cursor passes.
    - The repel radius is small — 0.6 of the element height. A large radius
      blows the whole word apart; this punches a tight hole and leaves the
      rest legible.
@@ -73,10 +70,6 @@
   var SPAWN_PEAK    = 2.6;    // how far past full size it overshoots
   var LETTER_STAGGER = 0.1;   // seconds between letters lighting up
   var MAX_DOTS      = 9000;
-  var CALM_IN       = 6;      // how fast the field gathers into the letters
-  var CALM_OUT      = 16;     // how fast it breaks up again when touched
-  var LINGER        = 0.6;    // seconds it stays loose after the pointer leaves
-  var FADE          = 0.7;    // seconds to keep drawing under the crossfade (CSS)
 
   /* The original works in a perspective camera's world units: the canvas
      height spans `10 * tan(25°)` of them. Two constants above are expressed
@@ -132,11 +125,6 @@
     this.running = false;
     this.startedAt = null;
     this.lastT = null;
-    this.calm = 0;              // 0 = loose dots, 1 = resting on the letters
-    this.touchedAt = null;      // when a pointer was last on the word
-    this.solidAt = null;        // when the real text took over
-    this.settled = false;       // it has been solid at least once
-    this.asleep = false;        // solid and no longer drawing
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
   }
 
@@ -322,8 +310,6 @@
 
     this.p = p;
     this.color = pts.color;
-    // when the last letter has popped in and settled
-    this.entrance = LETTER_STAGGER * this.source.textContent.length + SPAWN_RISE + SPAWN_SETTLE;
   };
 
   ParticleWord.prototype.frame = function (now) {
@@ -331,20 +317,10 @@
     if (!p) return;
 
     var t = now / 1000;
-    // the letter-by-letter entrance plays once; later rebuilds skip it
-    if (this.startedAt === null) { this.startedAt = this.settled ? t - 60 : t; this.lastT = t; }
-    var step = this.lastT === null ? 1 / 60 : Math.min(t - this.lastT, 0.25);
-    var dt = Math.min(step, 1 / 30);
+    if (this.startedAt === null) { this.startedAt = t; this.lastT = t; }
+    var dt = Math.min(t - this.lastT, 1 / 30);
     this.lastT = t;
     var age = t - this.startedAt;
-
-    var touched = this.isTouched();
-    if (touched) this.touchedAt = t;
-    var entering = age < this.entrance;
-    var loose = entering || (this.touchedAt !== null && t - this.touchedAt < LINGER);
-    // on real time, not the capped step, so a slow device settles just as soon
-    this.calm += ((loose ? 0 : 1) - this.calm) * (1 - Math.exp(-(loose ? CALM_OUT : CALM_IN) * step));
-    var free = 1 - this.calm;
 
     var approach = 1 - Math.exp(-APPROACH * dt);
     var damp = Math.exp(-REPEL_DAMP * dt);
@@ -352,8 +328,7 @@
 
     var repelR = this.elH * REPEL_RATIO;
     var force = REPEL_FORCE * this.pxPerWorld;
-    var wobble = WOBBLE_AMP * this.pxPerWorld * free;
-    var stray = 0;              // the furthest any dot is from its place
+    var wobble = WOBBLE_AMP * this.pxPerWorld;
 
     var mx = this.pointer.x, my = this.pointer.y;
     var ctx = this.ctx, dpr = this.dpr;
@@ -393,7 +368,7 @@
       var dy = p.y[i] + p.oy[i] - my;
       var d = Math.sqrt(dx * dx + dy * dy);
 
-      if (touched && d < repelR && d > 1e-4) {
+      if (d < repelR && d > 1e-4) {
         var k = 1 - d / repelR;
         var f = k * k * force;
         p.vx[i] += (dx / d) * f * dt;
@@ -408,57 +383,26 @@
       p.oy[i] += p.vy[i] * dt;
 
       p.boost[i] += (0 - p.boost[i]) * boostDecay;
-      var off = Math.abs(p.ox[i]) + Math.abs(p.oy[i]);
-      if (off * free > stray) stray = off * free;
 
       // the drift that never stops
       var amp = wobble * p.amp[i];
       var wx = amp * Math.sin(t * p.freqX[i] + p.phase[i]);
       var wy = amp * Math.cos(t * p.freqY[i] + p.phase[i]);
 
-      var pr = 1 + (p.persp[i] - 1) * free;
+      var pr = p.persp[i];
       var r = p.size[i] * p.spawn[i] * (1 + p.boost[i]) * pr * 0.5;
       if (r <= 0.05) continue;
 
       // project about the centre of frame, exactly as the camera would
-      // (the scatter fades with `free` too, so a slow device still gathers)
-      var sx = cx + (p.x[i] + p.ox[i] * free + wx - cx) * pr;
-      var sy = cy + (p.y[i] + p.oy[i] * free + wy - cy) * pr;
+      var sx = cx + (p.x[i] + p.ox[i] + wx - cx) * pr;
+      var sy = cy + (p.y[i] + p.oy[i] + wy - cy) * pr;
 
       ctx.moveTo(sx + r, sy);
       ctx.arc(sx, sy, r, 0, TAU);
     }
     ctx.fill();
 
-    /* Hand over to the real text once every dot is back on its letter, keep
-       drawing underneath while the two crossfade, then stop altogether. */
-    if (loose) {
-      this.loosen();
-    } else if (this.solidAt === null && this.calm > 0.97 && stray < 1.5) {
-      this.solidAt = t;
-      this.settled = true;
-      this.root.classList.add("is-solid", "has-settled");
-    } else if (this.solidAt !== null && t - this.solidAt > FADE) {
-      this.asleep = true;
-      this.raf = null;
-      this.lastT = null;
-      return;
-    }
-
     this.raf = requestAnimationFrame(this.boundFrame);
-  };
-
-  ParticleWord.prototype.loosen = function () {
-    if (this.solidAt === null) return;
-    this.solidAt = null;
-    this.root.classList.remove("is-solid");
-  };
-
-  /* On the word itself, not merely near it: the lines above and below sit
-     close, and passing over those should leave it alone. */
-  ParticleWord.prototype.isTouched = function () {
-    var x = this.pointer.x - this.pad, y = this.pointer.y - this.pad;
-    return x >= 0 && x <= this.elW && y >= 0 && y <= this.elH;
   };
 
   ParticleWord.prototype.start = function () {
@@ -477,12 +421,6 @@
       var box = self.holder.getBoundingClientRect();
       self.pointer.x = clientX - box.left;
       self.pointer.y = clientY - box.top;
-      if (self.asleep && self.isTouched()) {
-        self.asleep = false;
-        self.touchedAt = performance.now() / 1000;
-        self.loosen();
-        self._play();
-      }
     }
     this._move = function (e) { place(e.clientX, e.clientY); };
     this._leave = function () { self.pointer.x = -99999; self.pointer.y = -99999; };
@@ -503,7 +441,7 @@
     window.addEventListener("blur", this._leave);
 
     function play() {
-      if (!self.raf && !self.asleep) { self.lastT = null; self.raf = requestAnimationFrame(self.boundFrame); }
+      if (!self.raf) { self.lastT = null; self.startedAt = self.startedAt; self.raf = requestAnimationFrame(self.boundFrame); }
     }
     function pause() {
       if (self.raf) { cancelAnimationFrame(self.raf); self.raf = null; self.lastT = null; }
