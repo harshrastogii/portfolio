@@ -3,6 +3,7 @@ title: Conflux
 seo_title: "Conflux: air–sea anomaly detection for Northern Territory environmental data"
 dek: "Weather and sea, checked together every three hours: BOM stations across the Territory and AIMS sensors off Darwin, with five detectors and a language model that reads each alarm."
 order: 6
+light: "A second opinion on every alarm"
 code: NT·06
 topics: [ml, weather]
 pill: Research

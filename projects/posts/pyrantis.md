@@ -3,6 +3,7 @@ title: PYRANTIS
 seo_title: "PYRANTIS: classifying and forecasting Northern Territory fire seasons"
 dek: "Every 5 km of the Territory classified by when it burns, 2000 to 2025, and a forecast for 2026: 51% expected to burn, most of it after July."
 order: 2
+light: "What it found"
 code: NT·02
 topics: [ml, spatial, ecology, weather]
 pill: Live

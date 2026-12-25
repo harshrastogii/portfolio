@@ -48,8 +48,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="/assets/tokens.css?v=94a8fbfe" />
-<link rel="stylesheet" href="/assets/site.css?v=cbd9b31e" />
+<link rel="stylesheet" href="/assets/tokens.css?v=4dff560f" />
+<link rel="stylesheet" href="/assets/site.css?v=45697aa9" />
 
 <script type="application/ld+json">
 {
@@ -168,6 +168,7 @@
 <li><strong>What&#39;s on</strong>: networking nights, workshops and meetups gathered every morning from sites across Australia.</li>
 <li><strong>Portals for universities and employers</strong>, showing graduate outcomes and talent insights from anonymous, aggregated data only.</li>
 </ul>
+<section class="prose__band section--ivory">
 <h2>AI that is checked, not trusted</h2>
 <ul>
 <li><strong>No invented content.</strong> AI output is validated by code, not trusted: invented numbers and placeholders are removed from cover letters, and a page-fit check guarantees one page.</li>
@@ -175,6 +176,7 @@
 <li><strong>Security.</strong> API keys never reach the browser. The voice assistant gets a single-use token locked to its model, and it can only call four declared tools, one of which asks the student&#39;s permission first.</li>
 <li><strong>Privacy.</strong> Resume text for job matching is read in the browser. Employer insights appear only for groups of at least 10 students, rounded to the nearest 5, enforced in the database.</li>
 </ul>
+</section>
 <h2>How it&#39;s built</h2>
 <p>Next.js and TypeScript on Vercel; Supabase for the database, sign-in, two-factor authentication and storage, with row-level security on every table; Google Gemini for AI, with a backup provider; Resend for email. An automated test suite covers the AI checks, Roo&#39;s routing and permissions, and provider fallback, with no network needed.</p>
 
@@ -186,7 +188,10 @@
       </aside>
     </div>
 
-    <section class="section section--flush" aria-label="More work">
+  </div>
+
+  <section class="section section--raised" aria-label="More work">
+    <div class="container">
       <p class="section-label">More work</p>
       <div class="index">
         <a class="index__row" href="/projects/conflux">
@@ -210,9 +215,8 @@
           <span class="index__go">Read &rarr;</span>
         </a>
       </div>
-    </section>
-
-  </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -242,7 +246,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
 <script src="/assets/app.js?v=4ff32190" defer></script>
-<script src="/assets/article-page.js?v=870a72bf" defer></script>
+<script src="/assets/article-page.js?v=ae5b923b" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 
 </body>

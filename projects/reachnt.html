@@ -48,8 +48,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="/assets/tokens.css?v=94a8fbfe" />
-<link rel="stylesheet" href="/assets/site.css?v=cbd9b31e" />
+<link rel="stylesheet" href="/assets/tokens.css?v=4dff560f" />
+<link rel="stylesheet" href="/assets/site.css?v=45697aa9" />
 
 <script type="application/ld+json">
 {
@@ -170,6 +170,7 @@
 <li><strong>Plan the week.</strong> OR-Tools CP-SAT chooses trips under crew hours, road closures and airstrips. It proved 99.5% of 26,018 weekly plans optimal, and the median plan takes 8 ms.</li>
 <li><strong>Explain the wait.</strong> Every week a job waits, the reason is logged, and the tenant&#39;s answer is built from that log.</li>
 </ul>
+<section class="prose__band section--ivory">
 <h2>What it found</h2>
 <p>One synthetic year across the whole NT:</p>
 <table>
@@ -202,6 +203,7 @@
 </tbody></table>
 <p>Across five random years, ReachNT cut fault-days by 74 to 77% against cheapest-first, for 45 to 49% more per repair. Shared trips saved $67 to $76 per repair in every year.</p>
 <p>The language model on its own is only moderate on wording it never saw (ROC-AUC 0.84), and its confidence doesn&#39;t match its accuracy, so tenants never see a confidence score. The whole system still catches 99.3% of dangerous reports, because it sends 42% of them to a person.</p>
+</section>
 <h2>The portal</h2>
 <p>The live portal has coordinator, tradesperson, tenant and housing-officer views. It works offline, saves run sheets as PDFs and syncs when signal returns. It reads the NT Road Report and Bureau of Meteorology observations to prompt about closures, heavy rain and heat for vulnerable households.</p>
 <h2>Limits</h2>
@@ -219,7 +221,10 @@
       </aside>
     </div>
 
-    <section class="section section--flush" aria-label="More work">
+  </div>
+
+  <section class="section section--raised" aria-label="More work">
+    <div class="container">
       <p class="section-label">More work</p>
       <div class="index">
         <a class="index__row" href="/projects/pyrantis">
@@ -243,9 +248,8 @@
           <span class="index__go">Read &rarr;</span>
         </a>
       </div>
-    </section>
-
-  </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -275,7 +279,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
 <script src="/assets/app.js?v=4ff32190" defer></script>
-<script src="/assets/article-page.js?v=870a72bf" defer></script>
+<script src="/assets/article-page.js?v=ae5b923b" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 
 </body>

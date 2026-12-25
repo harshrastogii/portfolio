@@ -48,8 +48,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="/assets/tokens.css?v=94a8fbfe" />
-<link rel="stylesheet" href="/assets/site.css?v=cbd9b31e" />
+<link rel="stylesheet" href="/assets/tokens.css?v=4dff560f" />
+<link rel="stylesheet" href="/assets/site.css?v=45697aa9" />
 
 <script type="application/ld+json">
 {
@@ -167,6 +167,7 @@
 <h2>The approach</h2>
 <p>New features were built from the register: how many states a charity operates in, how many purposes and beneficiary groups it declares, its size, and whether it is headquartered in the NT.</p>
 <p>Three regression models were run side by side, to triangulate rather than cherry-pick: ordinary least squares, Ridge and Lasso, each with 10-fold cross-validation and statistical tests comparing their errors.</p>
+<section class="prose__band section--ivory">
 <h2>What it found</h2>
 <ul>
 <li><strong>Size dominates.</strong> Larger charities have larger boards; size is by far the strongest predictor.</li>
@@ -174,6 +175,7 @@
 <li>The NT has 867 registered charities, 1.5% of the national sector, and <strong>76% of them serve Aboriginal and Torres Strait Islander communities</strong>.</li>
 <li>OLS and Ridge are indistinguishable; Lasso is significantly worse, and shrinks 18 of 27 features to zero.</li>
 </ul>
+</section>
 <h2>Limits</h2>
 <ul>
 <li><strong>The models explain little</strong> (R² of 0.107). Board size depends on things the public register doesn&#39;t record, such as a charity&#39;s age, constitution and history.</li>
@@ -191,7 +193,10 @@
       </aside>
     </div>
 
-    <section class="section section--flush" aria-label="More work">
+  </div>
+
+  <section class="section section--raised" aria-label="More work">
+    <div class="container">
       <p class="section-label">More work</p>
       <div class="index">
         <a class="index__row" href="/projects/reachnt">
@@ -215,9 +220,8 @@
           <span class="index__go">Read &rarr;</span>
         </a>
       </div>
-    </section>
-
-  </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -247,7 +251,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
 <script src="/assets/app.js?v=4ff32190" defer></script>
-<script src="/assets/article-page.js?v=870a72bf" defer></script>
+<script src="/assets/article-page.js?v=ae5b923b" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 
 </body>

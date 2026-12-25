@@ -3,6 +3,7 @@ title: RoadState
 seo_title: "RoadState: Northern Territory road access, not congestion"
 dek: "The Territory's real road problem is seasonal access, not congestion: 78% of traffic sits in Darwin, and 66% of the year's closures begin in the wet."
 order: 11
+light: "What it found"
 code: NT·11
 topics: [civic]
 pill: Live

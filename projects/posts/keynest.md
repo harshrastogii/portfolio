@@ -3,6 +3,7 @@ title: KeyNest
 seo_title: "KeyNest: a property advisory website that keeps its own listings current"
 dek: "A one-page template became a full UAE property advisory site, with 1,733 Dubai projects kept current by an agent that runs every Friday."
 order: 14
+light: "The agent that keeps it current"
 code: WEB·14
 topics: [web]
 pill: Client

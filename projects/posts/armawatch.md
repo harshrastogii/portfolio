@@ -3,6 +3,7 @@ title: ArmaWatch
 seo_title: "ArmaWatch: a modern, mobile-friendly map of Australia's weapons industry"
 dek: "A mobile-friendly rebuild of Wage Peace's Australian weapons-industry map: 127 sites, clustered mapping, filters, live summaries and CSV export for research and journalism."
 order: 13
+light: "What changed"
 code: CIV·13
 topics: [civic]
 pill: Delivery

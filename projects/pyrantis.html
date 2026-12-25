@@ -48,8 +48,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="/assets/tokens.css?v=94a8fbfe" />
-<link rel="stylesheet" href="/assets/site.css?v=cbd9b31e" />
+<link rel="stylesheet" href="/assets/tokens.css?v=4dff560f" />
+<link rel="stylesheet" href="/assets/site.css?v=45697aa9" />
 
 <script type="application/ld+json">
 {
@@ -170,6 +170,7 @@
 <h2>Two rules the model is built around</h2>
 <p><strong>Nothing may see the year it is predicting.</strong> Fire-history features come from the same table as the label, so an off-by-one would let the model read the answer. Tests recompute sampled features from the raw table and scramble a year&#39;s labels to prove no feature moves.</p>
 <p><strong>Everything stops at 30 April.</strong> The fire season runs May to October, so every input is known by the end of the wet season and the model can be run in May.</p>
+<section class="prose__band section--ivory">
 <h2>What it found</h2>
 <p>Trained on 2005 to 2019, tuned on 2020 to 2022, and scored once on 2023 to 2025:</p>
 <table>
@@ -208,6 +209,7 @@
 </tbody></table>
 <p>The strongest predictors are not fire history. Wet-season vapour pressure deficit, greenness and rainfall rank highest: a wet growing season builds the grass, and how thirsty the air has been decides how early it cures enough to carry a fire.</p>
 <p>Walk-forward testing cut the record at every year from 2014 to 2024: 66 tests per model. Skill barely fades with distance, from 0.617 one year ahead to 0.604 eleven years ahead.</p>
+</section>
 <h2>The 2026 forecast</h2>
 <p>Trained on every year through 2025, the model expects 51% of the Territory to burn in 2026, 14.5% before August and 36.4% after July, against a 2000 to 2025 average of 33%. The wet season behind it was the second wettest in 22 years. It can only be checked against NAFI&#39;s mapping in 2027.</p>
 <h2>Limits</h2>
@@ -226,7 +228,10 @@
       </aside>
     </div>
 
-    <section class="section section--flush" aria-label="More work">
+  </div>
+
+  <section class="section section--raised" aria-label="More work">
+    <div class="container">
       <p class="section-label">More work</p>
       <div class="index">
         <a class="index__row" href="/projects/underlink">
@@ -250,9 +255,8 @@
           <span class="index__go">Read &rarr;</span>
         </a>
       </div>
-    </section>
-
-  </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -282,7 +286,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
 <script src="/assets/app.js?v=4ff32190" defer></script>
-<script src="/assets/article-page.js?v=870a72bf" defer></script>
+<script src="/assets/article-page.js?v=ae5b923b" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 
 </body>

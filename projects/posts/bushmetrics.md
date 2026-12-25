@@ -3,6 +3,7 @@ title: BushMetrics
 seo_title: "BushMetrics: how much of each Northern Territory bioregion is protected"
 dek: "24.6% of the Territory is protected, and Traditional Owners manage or co-manage 92.6% of it. 8 of 25 bioregions meet the 30% target; the gaps run through the pastoral middle."
 order: 9
+light: "What it found"
 code: NT·09
 topics: [spatial, ecology]
 pill: Live

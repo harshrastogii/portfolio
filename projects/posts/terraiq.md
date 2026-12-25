@@ -3,6 +3,7 @@ title: TerraIQ
 seo_title: "TerraIQ: a long-term memory for Northern Territory weather stations"
 dek: "A Territory-wide weather memory built from 44 BOM stations, holding what the public feed drops after 72 hours. It collects and checks itself on a schedule, with no server to run."
 order: 8
+light: "Does the fire score mean anything?"
 code: NT·08
 topics: [weather]
 pill: Live

@@ -48,8 +48,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="/assets/tokens.css?v=94a8fbfe" />
-<link rel="stylesheet" href="/assets/site.css?v=cbd9b31e" />
+<link rel="stylesheet" href="/assets/tokens.css?v=4dff560f" />
+<link rel="stylesheet" href="/assets/site.css?v=45697aa9" />
 
 <script type="application/ld+json">
 {
@@ -167,6 +167,7 @@
 <p>Their output becomes ranked, plain-English events and a &quot;what changed&quot; brief. Only derived data is committed, never raw observations.</p>
 <h2>Detectors that disagree</h2>
 <p>The design expected detectors sharing the same inputs to agree. They didn&#39;t, and the dashboard says so rather than averaging the disagreement away. Each detector&#39;s ability to find real faults was then measured against recorded sensor faults at weather stations across Australia, not just the Territory. Those results are part of a paper in preparation.</p>
+<section class="prose__band section--ivory">
 <h2>A second opinion on every alarm</h2>
 <p>A language model reads the hours around an alarm, at the station and its nearest neighbours, and says whether it looks like a sensor fault or real weather. Its reading sits beside the fixed text, never in place of it:</p>
 <ul>
@@ -174,6 +175,7 @@
 <li>it makes at most three new calls per run, to stay inside a free limit, and reuses an explanation while its event lasts;</li>
 <li>any failure leaves the fixed text and never stops the pipeline.</li>
 </ul>
+</section>
 <h2>Status</h2>
 <p>Conflux runs live every three hours. The dashboard is private until the research paper is published, when it will be linked here.</p>
 
@@ -185,7 +187,10 @@
       </aside>
     </div>
 
-    <section class="section section--flush" aria-label="More work">
+  </div>
+
+  <section class="section section--raised" aria-label="More work">
+    <div class="container">
       <p class="section-label">More work</p>
       <div class="index">
         <a class="index__row" href="/projects/gambawatch">
@@ -209,9 +214,8 @@
           <span class="index__go">Read &rarr;</span>
         </a>
       </div>
-    </section>
-
-  </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -241,7 +245,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
 <script src="/assets/app.js?v=4ff32190" defer></script>
-<script src="/assets/article-page.js?v=870a72bf" defer></script>
+<script src="/assets/article-page.js?v=ae5b923b" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 
 </body>

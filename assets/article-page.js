@@ -101,10 +101,22 @@
     });
 
     var LINE = 140; // the notional reading line, just under the nav
+    // the contents stay put while an ivory band passes under them, so each
+    // line changes ink as the band's edge reaches it
+    var band = document.querySelector(".prose__band");
+    var lines = [].slice.call(document.querySelectorAll(".toc__label, #toc-list li"));
+
     var ticking = false;
 
     function update() {
       ticking = false;
+      if (band) {
+        var b = band.getBoundingClientRect();
+        lines.map(function (el) {
+          var r = el.getBoundingClientRect(), mid = (r.top + r.bottom) / 2;
+          return mid > b.top && mid < b.bottom;
+        }).forEach(function (on, i) { lines[i].classList.toggle("is-on-ivory", on); });
+      }
       var current = heads[0].id;
       heads.forEach(function (h) {
         if (h.getBoundingClientRect().top <= LINE) current = h.id;

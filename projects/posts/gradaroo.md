@@ -3,6 +3,7 @@ title: Gradaroo
 seo_title: "Gradaroo: an AI career platform for Australian students and graduates"
 dek: "An AI career platform for Australian students and graduates: live jobs from job boards and employers' own careers pages, who hires from each of 40 universities, resume and cover-letter tools, local events, and Roo, a voice assistant."
 order: 5
+light: "AI that is checked, not trusted"
 code: ML·05
 topics: [ml, civic]
 pill: Live

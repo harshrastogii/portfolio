@@ -254,7 +254,8 @@ console.log(`\nBuilt ${articles.length} article(s) -> assets/articles-data.js`);
      note                          a line shown where the buttons would be
      cover                         {src, compact, alt} for the featured films' posters
      topics                        list: ml, spatial, ecology, weather, civic, web (the filters on /projects)
-     kind                          "app" for something people install: listed on /apps, needs no topics
+     light                         the heading of the one section shown on ivory, usually the results
+    kind                          "app" for something people install: listed on /apps, needs no topics
 
    Where a figure needs its source kept beside it, put a YAML comment in the
    frontmatter: comments are read by people, not shipped.
@@ -266,6 +267,17 @@ function fill(template, values) {
     if (!(key in values)) throw new Error(`template placeholder {{${key}}} has no value`);
     return values[key];
   });
+}
+
+/* The section under the heading named by `light`, up to the next heading, goes
+   in a wrapper that the stylesheet turns into a full-width ivory band. */
+function lightSection(body, heading, slug) {
+  if (!heading) return body;
+  const parts = body.split(/(?=<h2\b)/);
+  const i = parts.findIndex((s) => s.startsWith(`<h2>${marked.parseInline(heading)}</h2>`));
+  if (i < 0) throw new Error(`projects/posts/${slug}.md: light names "${heading}", which is not a heading on the page`);
+  parts[i] = `<section class="prose__band section--ivory">\n${parts[i].trimEnd()}\n</section>\n`;
+  return parts.join("");
 }
 
 if (projects.length) {
@@ -358,7 +370,7 @@ if (projects.length) {
       ACTIONS: actions,
       FACTS: factsHtml,
       COVER: cover,
-      BODY: p.body,
+      BODY: lightSection(p.body, d.light, p.slug),
       MORE: more,
     });
     writeFileSync(join(PROJECTS_DIR, `${p.slug}.html`), page);
@@ -433,7 +445,7 @@ const TOPICS = [
     const rows = slugs.trim().split(/\s+/).map((slug) => {
       const row = list.match(new RegExp(`[ \\t]*<a\\b[^>]*\\bid="${slug}"[\\s\\S]*?</a>`));
       if (!row) throw new Error(`index.html: PROJECT-ROWS names "${slug}", which has no row in projects/index.html`);
-      return row[0].replace(/\s+id="[^"]*"/, "").replace(/\s+data-topics="[^"]*"/, "").replace(/\n[ \t]*<span class="index__note">.*<\/span>/, "");
+      return row[0].replace(/\s+id="[^"]*"/, "").replace(/\s+data-topics="[^"]*"/, "").replace(/\n[ \t]*<span class="index__note">.*<\/span>/, "").replace(/\n[ \t]*<img class="index__thumb"[^>]*>/, "");
     });
     return open +
       `      <div class="index index--short" data-reveal>\n${rows.join("\n\n")}\n      </div>\n` +

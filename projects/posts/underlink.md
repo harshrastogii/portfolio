@@ -3,6 +3,7 @@ title: Underlink
 seo_title: "Underlink: the single radio relays remote NT mobile service depends on"
 dek: "A coverage map shows a signal, not what it depends on. 18 of 23 places on a radio chain rely on at least one relay with no other licensed path."
 order: 3
+light: "What it found"
 code: NT·03
 topics: [spatial, civic]
 pill: Live

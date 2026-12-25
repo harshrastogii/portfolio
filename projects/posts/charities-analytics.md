@@ -3,6 +3,7 @@ title: Australian Charities Analytics
 seo_title: "What predicts a charity's board size? Regression on the ACNC Charity Register"
 dek: "Descriptive, predictive and diagnostic analysis of the ACNC Charity Register, from research-question design through to a finished visualisation pipeline."
 order: 15
+light: "What it found"
 code: DA·15
 topics: [civic]
 pill: PRT564

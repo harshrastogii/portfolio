@@ -3,6 +3,7 @@ title: Biodiversity Surrogate Validation
 seo_title: "Which open-data surrogate agrees with expert biodiversity assessment? A multiverse validation in the Northern Territory"
 dek: "A pre-registered, multi-catchment test of open spatial surrogates against expert assessment. Vegetation-type rarity won, but only modestly: these are screens, not substitutes."
 order: 12
+light: "What it found"
 code: RE·12
 topics: [spatial, ecology]
 pill: Research
